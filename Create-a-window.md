@@ -1,7 +1,7 @@
 Creating a window is available through the Window class.
 
 ```cpp
-#include "RaZ/Render/Window.hpp"
+#include "RaZ/Utils/Window.hpp"
 
 Raz::Window window(800, 600, "RaZ"); // Create a window with dimensions 800x600, and entitled RaZ (optional parameter)
 ```
