@@ -3,4 +3,5 @@
 * Tutorials
   * [[Create a window|Create-a-window]]
   * [[Import a mesh|Import-a-mesh]]
+  * [[Adding lights|Adding-lights]]
   * [[Add a key callback|Add-a-key-callback]]
