@@ -4,7 +4,7 @@ To import a Model, you must use the utility namespace `Raz::ModelLoader` and its
 #include "RaZ/Render/Model.hpp"
 #include "RaZ/Utils/ModelLoader.hpp"
 
-Raz::ModelPtr model = Raz::ModelLoader::importModel("cube.obj"); // Call std::make_shared to build it
+Raz::ModelPtr model = Raz::ModelLoader::importModel("cube.obj");
 ```
 
 _NB: As of now, RaZ can only import meshes from OFF & OBJ files._
