@@ -1,0 +1,8 @@
+Here are referenced some coding conventions I use for RaZ, and which you should care about. As such I won't discuss about tabs vs spaces, lower/upper case or anything, but rather for example function naming that means something when using the library.
+
+This page will be updated once in a while, when I feel necessary to explain something important.
+
+Concerning member functions conventions:
+- `getXXX()` means this is a simple (inlined) returning function, by value if primitive type, by [const] reference otherwise. You should not abuse of those for readability, but there won't be performance issues from this.
+- `recoverXXX()` are functions seeking for information in various places. Take care when using these, as they can potentially have a performance impact.
+- `computeXXX()` **should** be used by putting the result in a variable. These functions can do quite heavy computations and can have a *huge* performance impact if called several times in a row.
