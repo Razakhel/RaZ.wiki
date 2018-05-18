@@ -5,7 +5,7 @@
   * Mesh
     * [[OBJ|OBJ-file-format]]
     * [[OFF|OFF-file-format]]
-  * [[Images|Images]]
+  * [[Images|Images-formats]]
 * Tutorials
   * [[Create a window|Create-a-window]]
   * [[Import a mesh|Import-a-mesh]]
