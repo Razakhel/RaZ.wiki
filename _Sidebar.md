@@ -1,6 +1,11 @@
 * [[Home|Home]]
 * [[How to build RaZ|How-to-build-RaZ]]
 * [[General usage knowledge|General-usage-knowledge]]
+* File formats
+  * Mesh
+    * [[OBJ|OBJ]]
+    * [[OFF|OFF]]
+  * [[Images|Images]]
 * Tutorials
   * [[Create a window|Create-a-window]]
   * [[Import a mesh|Import-a-mesh]]
