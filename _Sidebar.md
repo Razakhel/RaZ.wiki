@@ -3,8 +3,8 @@
 * [[General usage knowledge|General-usage-knowledge]]
 * File formats
   * Mesh
-    * [[OBJ|OBJ]]
-    * [[OFF|OFF]]
+    * [[OBJ|OBJ-file-format]]
+    * [[OFF|OFF-file-format]]
   * [[Images|Images]]
 * Tutorials
   * [[Create a window|Create-a-window]]
