@@ -5,4 +5,4 @@ This page will be updated once in a while, when I feel necessary to explain some
 Concerning member functions conventions:
 - `getXXX()` means this is a simple (inlined) returning function, by value if primitive type, by [const] reference otherwise. You should not abuse of those for readability, but there won't be performance issues from this.
 - `recoverXXX()` are functions seeking for information in various places. Take care when using these, as they can potentially have a performance impact.
-- `computeXXX()` **should** be used by putting the result in a variable. These functions can do quite heavy computations and can have a *huge* performance impact if called several times in a row.
+- `computeXXX()` **should** be used by putting the result in a variable if reused frequently. These functions can do quite heavy computations and may have a *huge* performance impact if called several times in a row.
