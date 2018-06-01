@@ -3,6 +3,6 @@ Here are referenced some coding conventions I use for RaZ, and which you should 
 This page will be updated once in a while, when I feel necessary to explain something important.
 
 Concerning member functions conventions:
-- `getXXX()` means this is a simple (inlined) returning function, by value if primitive type, by [const] reference otherwise. You should not abuse of those for readability, but there won't be performance issues from this.
-- `recoverXXX()` are functions seeking for information in various places. Take care when using these, as they can potentially have a performance impact.
-- `computeXXX()` **should** be used by putting the result in a variable if reused frequently. These functions can do quite heavy computations and may have a *huge* performance impact if called several times in a row.
+- `getXXX()` means this is a simple (inlined) returning function, by value if primitive type, by [const] reference otherwise. You should not abuse of those for readability, but there won't be performance issues from this (*typical example: fetching a value contained in an instance of an object*).
+- `recoverXXX()` are functions seeking for information in various places. Take care when using these, as they can potentially have a performance impact (*typical example: fetching data from the graphics card*).
+- `computeXXX()` **should** be used by putting the result in a variable if reused frequently. These functions can do quite heavy computations and may have a *huge* performance impact if called several times in a row (*typical example: calculation of a matrix*).
