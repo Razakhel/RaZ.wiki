@@ -12,4 +12,5 @@
   * [[Import a mesh|Import-a-mesh]]
   * [[Adding lights|Adding-lights]]
   * [[Add a key callback|Add-a-key-callback]]
+  * [[Add a mouse callback|Add-a-mouse-callback]]
   * [[Create an overlay|Create-an-overlay]]
