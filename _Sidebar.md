@@ -6,6 +6,7 @@
   * Mesh
     * [[OBJ|OBJ-file-format]]
     * [[OFF|OFF-file-format]]
+    * [[FBX|FBX-file-format]]
   * [[Images|Images-formats]]
 * Tutorials
   * [[Create a window|Create-a-window]]
