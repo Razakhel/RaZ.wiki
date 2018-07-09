@@ -12,5 +12,6 @@ Linux:
   - `$ cd /tmp`
   - `$ wget http://download.autodesk.com/us/fbx/2019/2019.0/fbx20190_fbxsdk_linux.tar.gz`
   - `$ tar xvf fbx20190_fbxsdk_linux.tar.gz`
-  - `$ sudo ./fbx20190_fbxsdk_linux /usr/local` (the parameter, here `/usr/local`, will indicate where to install it)
+  - `$ sudo ./fbx20190_fbxsdk_linux /usr/local`
+    - _The parameter, here `/usr/local`, will indicate where to install it._
 - When building RaZ, just check the box to use FBX, and select the path to your SDK root directory if not installed in one of the assumed places.
