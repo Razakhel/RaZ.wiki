@@ -9,7 +9,7 @@
     * [[FBX|FBX-file-format]]
   * [[Images|Images-formats]]
 * Tutorials
-  * [[Create a window|Create-a-window]]
+  * [[Setting up a project|Setting-up-a-project]]
   * [[Import a mesh|Import-a-mesh]]
   * [[Adding lights|Adding-lights]]
   * [[Add a key callback|Add-a-key-callback]]
