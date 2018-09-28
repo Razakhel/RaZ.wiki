@@ -7,6 +7,7 @@
     * [[OBJ|OBJ-file-format]]
     * [[OFF|OFF-file-format]]
     * [[FBX|FBX-file-format]]
+    * [[glTF|glTF-file-format]]
   * [[Images|Images-formats]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
