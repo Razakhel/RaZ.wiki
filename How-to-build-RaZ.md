@@ -2,7 +2,7 @@ RaZ is built with the help of CMake. To generate the project, you must [download
 
 ## Building on Windows
 
-Writing in progress.
+***Writing in progress.***
 
 Installing RaZ on Windows can be made from the RaZ build directory by executing the command `cmake --build . --target install`.
 
@@ -10,7 +10,7 @@ By default, the install location is `C:\RaZ`. Feel free to move the installed fi
 
 ## Building on Linux
 
-Writing in progress.
+***Writing in progress.***
 
 Installing RaZ on Linux can be made from the RaZ build directory by executing either the command `make install` or `cmake --build . --target install`.
 
