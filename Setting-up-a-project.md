@@ -1,7 +1,7 @@
 
 
 ```cpp
-#include "RaZ/Application.hpp"
+#include <RaZ/RaZ.hpp>
 
 // Creating an application
 Raz::Application app;
