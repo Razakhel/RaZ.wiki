@@ -1,4 +1,8 @@
+**Important:** To compile the following code, you must link against RaZ and optionnally several dependencies as a library.
 
+To use the rendering part (RenderSystem, Window, etc...), you must link your program with specific arguments. On Linux, you must specify `-lGL -lX11 -lXrandr -lXcursor -lXinerama -lXxf86vm -lpthread -ldl`. On Windows, only `-lRaZ -lopengl32` are required.
+
+---
 
 ```cpp
 #include <RaZ/RaZ.hpp>
