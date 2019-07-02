@@ -10,6 +10,8 @@ By default, the install location is `C:\RaZ`. Feel free to move the installed fi
 
 ## Building on Linux
 
+Building RaZ requires a C++17-capable compiler (GCC 7+ or Clang 4/5+).
+
 ***Writing in progress.***
 
 Installing RaZ on Linux can be made from the RaZ build directory by executing either the command `make install` or `cmake --build . --target install`.
@@ -19,8 +21,6 @@ By default, the install location is `/usr/local`, which is a standard place for 
 If for some reason you want to manually install RaZ without using the command above, you can execute the following ones from the RaZ root directory:
 
 ```bash
-sudo cp -r extern/glew/include/GL /usr/local/include
-sudo cp -r extern/glfw/include/GLFW /usr/local/include
 sudo cp -r include/RaZ /usr/local/include
 sudo cp build/libRaZ.a /usr/local/lib
 ```
