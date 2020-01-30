@@ -24,7 +24,7 @@ With GDB, the configuration files are small files named `.gdbinit`, associated w
 
 Create a file named `.gdbinit` in your home directory (`~/` under Linux, `C:\Users\YourUsername\` under Windows). At least two instructions must be put in this file:
 - `set auto-load local-gdbinit on`, so that GDB references local configuration files
-- `add-auto-load-safe-path <path(s)>`, to tell GDB to search for any init in the given path(s)
+- `add-auto-load-safe-path <path(s)>`, to tell GDB to search for any .gdbinit from the given path(s)
   - Wildcards (`*`) can be used to match a pattern; these do not match directory separators
   - Several paths can be specified by separating them (`:` separator under Linux & `;` under Windows)
 
