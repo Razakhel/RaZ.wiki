@@ -9,7 +9,7 @@ $1 = {m_data = {_M_elems = {8, 1, 3, 4, 2, 1, 9, 0, 4, 0, 1, 2}}}
 With pretty printing (any information can be given, this result may not be the current one):
 ```cpp
 (gdb) print vecTest
-$1 = const Raz::Vector<int, 12> = {8, 1, 3, 4, 2, 1, 9, 0, 4, 0, 1, 2}
+$1 = {8, 1, 3, 4, 2, 1, 9, 0, 4, 0, 1, 2}
 ```
 
 The above example is basic, but can become much more useful with more complex structures.
