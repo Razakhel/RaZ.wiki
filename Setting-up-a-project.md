@@ -20,9 +20,9 @@ Raz::World& world = app.addWorld(Raz::World(10));
 auto& renderSystem = world.addSystem<Raz::RenderSystem>(800, 600, "RaZ");
 
 // Setting a shader program allowing the rendering of the models
-// Passing the PBR fragment shader, we could indicate to use `blinn-phong.glsl` to use the standard shader
-renderSystem.setProgram(Raz::ShaderProgram(Raz::VertexShader::create("../../shaders/vert.glsl"),
-                                           Raz::FragmentShader::create("../../shaders/cook-torrance.glsl")));
+// Passing the PBR fragment shader; we could indicate to use `blinn-phong.glsl` to use the standard shader
+renderSystem.enableGeometryPass(Raz::VertexShader("shaders/vert.glsl"),
+                                Raz::FragmentShader("shaders/cook-torrance.glsl"));
 ```
 
 Now that our base has been set up, we simply have to add entities to create our scene.
@@ -37,10 +37,10 @@ mesh.addComponent<Raz::Mesh>("../../assets/meshes/ball.obj");
 // We can eventually add a light source, otherwise our scene would be almost pitch black
 // A Light is another entity with a Light component attached to it. Here we add a directional light to our scene
 Raz::Entity& light = world.addEntityWithComponent<Raz::Transform>();
-light.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL,   // Type
-                               Raz::Vec3f({ 0.f, 0.f, 1.f }), // Direction
-                               1.f,                           // Energy
-                               Raz::Vec3f(1.f));              // Color (R/G/B)
+light.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Type
+                               Raz::Vec3f(0.f, 0.f, 1.f),   // Direction
+                               1.f,                         // Energy
+                               Raz::Vec3f(1.f));            // Color (R/G/B)
 ```
 
 To execute the application, you must simply loop onto its run method and let systems do the rest:
