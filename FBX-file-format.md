@@ -15,7 +15,7 @@ At the time of writing, the latest available version is the 2020.0.1: https://ww
   - Recommended commands for doing so:
   - `$ cd /tmp`
   - `$ wget https://www.autodesk.com/content/dam/autodesk/www/adn/fbx/2020-0-1/fbx202001_fbxsdk_linux.tar.gz`
-  - `$ tar xvf fbx20120_fbxsdk_linux.tar.gz`
-  - `$ sudo ./fbx20120_fbxsdk_linux /usr/local`
+  - `$ tar xvf fbx202001_fbxsdk_linux.tar.gz`
+  - `$ sudo ./fbx202001_fbxsdk_linux /usr/local`
     - _The parameter, here `/usr/local`, will indicate where to install it._
 - When building RaZ, just check the box to use FBX, and select the path to your SDK root directory if not installed in one of the assumed places.
