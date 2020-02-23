@@ -13,7 +13,7 @@ mesh.addComponent<Raz::Mesh>("cube.obj");
 mesh.addComponent<Raz::Transform>(); // Default position is [0, 0, 0]
 ```
 
-_NB: As of now, RaZ can only import meshes from OBJ, OFF & FBX files._
+_NB: As of now, RaZ can only import meshes from OBJ, FBX & OFF files._
 
 ---
 
