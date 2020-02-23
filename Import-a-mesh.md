@@ -3,7 +3,8 @@ To import a mesh, a Raz::Mesh component must be added to an entity.
 ```cpp
 #include <RaZ/Render/Mesh.hpp>
 
-// Application & World must have been created; if not, refer to https://github.com/Razakhel/RaZ/wiki/Setting-up-a-project
+// An Application & a World must have been created
+// If not, refer to https://github.com/Razakhel/RaZ/wiki/Setting-up-a-project
 
 Raz::Entity& mesh = world.addEntity();
 mesh.addComponent<Raz::Mesh>("cube.obj");
