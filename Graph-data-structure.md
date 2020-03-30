@@ -38,6 +38,29 @@ private:
 };
 ```
 
+This implementation mandates to have a derived class for any node type. As such, an example of a graph of 'int' would be the following:
+
+```cpp
+struct TestIntNode : public Raz::GraphNode<TestIntNode> {
+  TestIntNode(int val) : value{ val } {}
+
+  int value {};
+};
+
+TEST_CASE("Graph int test") {
+  Raz::Graph<TestIntNode> graph;
+
+  TestIntNode& root  = graph.addNode(0);
+  TestIntNode& child = graph.addNode(42);
+
+  root.addChildren(child);
+  // ...
+
+  CHECK(root.value == 0);
+  CHECK(child.value == 42);
+}
+```
+
 ### Pros
 
 - Nodes are self-handled (modifying one may propagate anything to its children)
@@ -96,6 +119,7 @@ TEST_CASE("Test") {
   Raz::GraphNode<int>& child = graph.addNode(42);
 
   root.addChildren(child);
+  // ...
 
   CHECK(root.getValue() == 0);
   CHECK(child.getValue() == 42);
