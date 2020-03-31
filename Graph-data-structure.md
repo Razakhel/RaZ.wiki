@@ -1,6 +1,6 @@
-This page presents two possible implementations of a [directed acyclic graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (DAG), here called Graph. This graph is constitued of several nodes, here called GraphNode.
+This page presents two possible implementations of a [directed graph](https://en.wikipedia.org/wiki/Directed_graph) (DG), here called Graph. This graph is constitued of several nodes, here called GraphNode.
 
-In both cases, this DAG is implemented as an [adjacency list](https://en.wikipedia.org/wiki/Adjacency_list).
+In both cases, this DG is implemented as an [adjacency list](https://en.wikipedia.org/wiki/Adjacency_list).
 
 # 1st implementation
 
