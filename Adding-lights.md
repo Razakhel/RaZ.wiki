@@ -12,7 +12,8 @@ pointLight.addComponent<Raz::Light>(Raz::LightType::POINT, // Type
 
 // Cyan directional light, pointing to the bottom left
 
-Raz::Entity& directionalLight = world.addEntity(); // A directional light doesn't need transformations
+// A directional light doesn't need transformations; no need for a Raz::Transform
+Raz::Entity& directionalLight = world.addEntity();
 directionalLight.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Type
                                           Raz::Vec3f(-1.f, -1.f, 0.f), // Direction
                                           1.f ,                        // Energy
