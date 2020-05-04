@@ -3,6 +3,8 @@ RaZ supports for now two types of lights:
 - A directional light is a light source defined by its direction; this is similar to the sun's behavior, being so distant that its light rays are seemingly parallel to each other.
 
 ```cpp
+#include <RaZ/Render/Light.hpp>
+
 // White point light, floating above the ground
 
 Raz::Entity& pointLight = world.addEntityWithComponent<Raz::Transform>(Raz::Vec3f(0.f, 1.f, 0.f));
