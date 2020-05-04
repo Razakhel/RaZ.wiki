@@ -20,7 +20,7 @@ window.addKeyCallback(Raz::Keyboard::D, [&transform] (float deltaTime) {
 });
 ```
 
-A frequency can also be specified when adding a key callback (ALWAYS by default):
+A frequency can also be specified when adding a key callback (Input::ALWAYS by default):
 - Raz::Input::ONCE if the action should be executed a single time
 - Raz::Input::ALWAYS if the action should be executed as long as the key is pressed
 
