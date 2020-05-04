@@ -1,19 +1,22 @@
 RaZ supports for now two types of lights:
-- A PointLight is a light source defined by its position (imagine a light bulb, for example).
-- A DirectionalLight is a light source defined by its direction, illuminating your scene the same way wherever your light is.
+- A point light is a light source defined by its position; imagine a light bulb, for example.
+- A directional light is a light source defined by its direction; this is similar to the sun's behavior, being so distant that its light rays are seemingly parallel to each other.
 
 ```cpp
 // White point light, floating above the ground
-Raz::LightPtr pointLight = Raz::PointLight::create(Raz::Vec3f(0.f, 1.f, 0.f),  // Position
-                                                   10.f,                       // Energy
-                                                   Raz::Vec3f(1.f, 1.f, 1.f)); // Color (R/G/B)
+
+Raz::Entity& pointLight = world.addEntityWithComponent<Raz::Transform>(Raz::Vec3f(0.f, 1.f, 0.f));
+pointLight.addComponent<Raz::Light>(Raz::LightType::POINT, // Type
+                                    1.f,                   // Energy
+                                    Raz::Vec3f(1.f));      // Color(RGB)
 
 // Cyan directional light, pointing to the bottom left
-// Since a directional light illuminates only the objects it's pointing to, its position doesn't matter much
-Raz::LightPtr directionalLight = Raz::DirectionalLight::create(Raz::Vec3f(-1.f, -1.f, 0.f), // Direction
-                                                               10.f,                        // Energy
-                                                               Raz::Vec3f(0.f,  1.f, 1.f),  // Color (R/G/B)
-                                                               Raz::Vec3f(0.f,  0.f, 0.f)); // Position
+
+Raz::Entity& directionalLight = world.addEntity(); // A directional light doesn't need transformations
+directionalLight.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Type
+                                          Raz::Vec3f(-1.f, -1.f, 0.f), // Direction
+                                          1.f ,                        // Energy
+                                          Raz::Vec3f(0.f,  1.f, 1.f)); // Color (RGB)
 ```
 
-You can then add these lights to your scene; default shaders allow up to ten lights.
+Default shaders allow up to ten lights.
