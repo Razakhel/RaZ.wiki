@@ -9,6 +9,11 @@
     * [[FBX|FBX-file-format]]
     * [[glTF|glTF-file-format]]
   * [[Images|Images-formats]]
+* Modules
+  * Math
+    * [[Vectors|Vectors]]
+    * [[Matrices|Matrices]]
+    * [[Transformations|Transformations]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
   * [[Import a mesh|Import-a-mesh]]
