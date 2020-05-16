@@ -3,7 +3,8 @@ RaZ's vectors have a templated type & a templated fixed size. There is currently
 ```cpp
 Raz::Vector<float, 2> vec2f;
 
-// Predefined aliases are available for types uint8_t, int, uint32_t, float & double, and sizes 2, 3 & 4
+// Predefined aliases are available for types uint8_t, int, uint32_t, float & double,
+//  and sizes 2, 3 & 4
 
 Raz::Vector2<uint8_t> vec2b;
 Raz::Vec2b vec2b;
