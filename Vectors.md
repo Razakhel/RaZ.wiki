@@ -35,7 +35,9 @@ Raz::Vec3f vecEpsilon = vec + std::numeric_limits<float>::epsilon();
 std::array<Raz::Vec3f, 2> vectors = { vec, vecEpsilon };
 std::array<Raz::Vec3f, 2> swappedVectors = { vecEpsilon, vec };
 
-bool areEqual = std::equal(vectors.cbegin(), vectors.cend(), swappedVectors.cbegin()); // true!
+bool areEqual = std::equal(vectors.cbegin(),
+                           vectors.cend(),
+                           swappedVectors.cbegin()); // true!
 
 // std::equal_to's specialization must be used here
 bool areStrictlyEqual = std::equal(vectors.cbegin(),
