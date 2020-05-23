@@ -1,3 +1,15 @@
+## Useful definitions
+
+Using CMake, some definitions are available everywhere in code.
+
+- `RAZ_PLATFORM_XXX`, where `XXX` can be `WINDOWS`, `LINUX`, `MAC`, `CYGWIN` or `EMSCRIPTEN`
+- `RAZ_COMPILER_XXX`, where `XXX` can be `MSVC`, `GCC`, `CLANG` or `CLANG_CL`
+- `RAZ_CONFIG_XXX`, where `XXX` can be either `DEBUG` (CMake's Debug build type) or `RELEASE` (all other build types)
+
+This allows to have uniform checks, instead of relying on ugly platform-dependent definitions (and the always-confusing `NDEBUG` potential double negation).
+
+## Naming conventions
+
 Here are referenced some coding conventions I use for RaZ, and which you should care about. As such I won't discuss about tabs vs spaces, lower/upper case or anything, but rather for example function naming that means something when using the library.
 
 This page will be updated once in a while, when I feel necessary to explain something important.
