@@ -1,3 +1,9 @@
+## General information
+
+Note that RaZ is ever changing. There are _always_ breaking changes, although I try to mark long-used functionalities as deprecated for a while before removing them permanently.
+
+Feel free to reach out to me (preferably through issues) to ask questions or to make any suggestion. Pull requests will also be appreciated, and reviewed & accepted as soon as possible!
+
 ## Useful definitions
 
 Using CMake, some definitions are available everywhere in code.
