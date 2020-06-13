@@ -16,6 +16,7 @@
     * [[Transformations|Transformations]]
   * Rendering
     * [[Materials|Materials]]
+    * [[Renderer|Renderer]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
   * [[Import a mesh|Import-a-mesh]]
