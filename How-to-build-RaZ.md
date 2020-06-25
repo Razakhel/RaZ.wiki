@@ -1,6 +1,6 @@
 RaZ is built with the help of CMake. To generate the project, you must [download and install CMake](https://cmake.org/download/) (scroll down to get the latest stable release). If you are on Linux, you had better install it from your package manager.
 
-RaZ can be theoretically compiled with any C++17 compiler. There may be some inconsistencies between compilers or even versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
+RaZ can be theoretically compiled with any C++17 compiler. There may be some inconsistencies between compilers, or even between compiler versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
 
 At the time of writing, it is tested with (and is assumed to be compatible with any later version of) the following:
 - Windows:
