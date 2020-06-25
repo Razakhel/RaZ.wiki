@@ -1,5 +1,21 @@
 RaZ is built with the help of CMake. To generate the project, you must [download and install CMake](https://cmake.org/download/) (scroll down to get the latest stable release). If you are on Linux, you had better install it from your package manager.
 
+RaZ can be theoretically compiled with any C++17 compiler. There may be some inconsistencies between compilers or even versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
+
+At the time of writing, it is tested with (and is assumed to be compatible with any later version of) the following:
+- Windows:
+  - MinGW-w64 9.3.0 (prior versions from [SourceForge](https://sourceforge.net/projects/mingw-w64/files/) are not compatible; those from [WinLibs](http://winlibs.com/) below 9.3.0 are untested)
+  - MSVC 14.25
+  - Clang-cl 9.0.0
+  - Cygwin with Clang 8.0.1
+- Linux:
+  - GCC 8.4.0
+  - Clang 7.0.1
+- macOS:
+  - Clang 11.0.3
+- Emscripten:
+  - EmSDK/emcc 1.39.13
+
 ## Building on Windows
 
 ***Writing in progress.***
