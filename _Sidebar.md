@@ -10,6 +10,8 @@
     * [[glTF|glTF-file-format]]
   * [[Images|Images-formats]]
 * Modules
+  * Audio
+    * [[OpenAL|OpenAL]]
   * Math
     * [[Vectors|Vectors]]
     * [[Matrices|Matrices]]
