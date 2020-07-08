@@ -25,6 +25,8 @@ E:/
       lib/
 ```
 
+Alternatively, the path can be manually set by calling CMake with the argument `-DOPENAL_SDK_ROOT=...`, specifying the root path to OpenAL. Also, two environment variables `OPENALDIR` and `OPENAL_SDK_PATH` can be set to search from.
+
 ### Linux
 
 OpenAL must be installed with your package manager. There's not much to be said aside from this, it will most likely be instantly found by RaZ.
