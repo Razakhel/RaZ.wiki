@@ -1,5 +1,6 @@
 * [[Home|Home]]
 * [[How to build RaZ|How-to-build-RaZ]]
+* [[Getting started|Getting-started]]
 * [[General usage knowledge|General-usage-knowledge]]
 * [[Some examples...|Examples]]
 * File formats
