@@ -32,7 +32,7 @@ Every system has a predefined set of components that it accepts. In our case, as
 Raz::Entity& camera = world.addEntity();
 
 // A camera needs viewport dimensions; we will use the same as the window's size
-camera.addComponent<Raz::Camera>(window.getWidth, window.getHeight());
+camera.addComponent<Raz::Camera>(window.getWidth(), window.getHeight());
 
 // A Transform component must be added, so that the camera's position is defined
 camera.addComponent<Raz::Transform>(Raz::Vec3f(0.f, 0.f, -5.f));
