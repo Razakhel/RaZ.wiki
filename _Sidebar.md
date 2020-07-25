@@ -27,5 +27,6 @@
   * [[Add a key callback|Add-a-key-callback]]
   * [[Add a mouse callback|Add-a-mouse-callback]]
   * [[Create an overlay|Create-an-overlay]]
+  * [[Playing a sound|Playing-a-sound]]
 * Debug
   * [[Use RaZ's pretty printers|Use-RaZ's-pretty-printers]]
