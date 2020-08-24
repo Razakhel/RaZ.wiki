@@ -13,7 +13,7 @@ To get started, let's see a simple example:
 An application must always be initialized first. That's the entry point of your program. A World must be added, to hold entities which will actually define pretty much everything:
 ```cpp
 Raz::Application app;
-Raz::World& world = app.addWorld(Raz::World(3)); // '3' is the number of entities to reserve in advance
+Raz::World& world = app.addWorld(3); // '3' is the number of entities to reserve in advance
 ```
 
 Now that both exist, your application will use _systems_. You can always define your own, but some obviously already exist:
@@ -24,7 +24,7 @@ auto& render = world.addSystem<Raz::RenderSystem>(1280, 720, "Example");
 Raz::Window& window = render.getWindow(); // A render system possesses the window; we will need it later
 
 // Currently, shaders must be directly set within a render system; this is not the final wanted behavior and will change someday
-// The following two are the standard ones [available in the repo](https://github.com/Razakhel/RaZ/tree/master/shaders)
+// The following two are the standard ones available in the repo: https://github.com/Razakhel/RaZ/tree/master/shaders
 render.getGeometryProgram().setShaders(Raz::VertexShader("vert.glsl"), Raz::FragmentShader("cook-torrance.glsl"));
 ```
 
