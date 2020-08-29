@@ -4,7 +4,7 @@ RaZ is architectured as an ECS. If you already tried using Unity (among many oth
 
 As a general rule, always check [the demos](https://github.com/Razakhel/RaZ/tree/master/examples). The [fullDemo](https://github.com/Razakhel/RaZ/blob/master/examples/fullDemo.cpp) in particular, which is always maintained to include the most of the features.
 
-**Important:** To compile the following code, you must link against RaZ and optionnally several dependencies. To use the rendering part (RenderSystem, Window, etc...), you must link your program with specific arguments. Under Linux, you must specify `-lGL -lX11 -lXrandr -lXcursor -lXinerama -lXxf86vm -lpthread -ldl`. Under Windows, only `-lRaZ -lopengl32` is required.
+**Important:** To compile the following code, you must link against RaZ (`-lRaZ` in every case) and optionally several dependencies. To use the rendering part (RenderSystem, Window, etc...), you must link your program with specific arguments. Under Linux, you must add `-lGL -lX11 -lXrandr -lXcursor -lXinerama -lXxf86vm -lpthread -ldl`. Under Windows, only adding `-lopengl32` is required.
 
 ---
 
