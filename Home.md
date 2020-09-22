@@ -1,4 +1,4 @@
-# Welcome to the RaZ wiki!
+# Welcome to RaZ's wiki!
 
 Here I will create pages to allow everyone to fully make use of RaZ. There problably will be long periods of time without any new content, but I'll catch up whenever I make a big step that's worth explaining/using.
 
