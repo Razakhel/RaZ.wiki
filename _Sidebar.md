@@ -13,6 +13,7 @@
 * Modules
   * Audio
     * [[OpenAL|OpenAL]]
+    * [[Audio system|Audio-system]]
   * Math
     * [[Vectors|Vectors]]
     * [[Matrices|Matrices]]
