@@ -1,5 +1,13 @@
 If you are here, that means you're interested in experimenting with RaZ. For that, I thank you!
 
+## Getting RaZ
+
+To use RaZ, you will need its necessary libraries & headers. To that end, you can either:
+- Clone the repo & [build the engine](https://github.com/Razakhel/RaZ/wiki/How-to-build-RaZ);
+- Download a [compiled artifact](https://github.com/Razakhel/RaZ/actions) (click on any succeeding build and scroll to the bottom of the page) corresponding to your platform.
+
+## Using RaZ
+
 RaZ is architectured as an ECS. If you already tried using Unity (among many other game engines), you won't be lost.
 
 As a general rule, always check [the demos](https://github.com/Razakhel/RaZ/tree/master/examples). The [fullDemo](https://github.com/Razakhel/RaZ/blob/master/examples/fullDemo.cpp) in particular, which is always maintained to include the most of the features.
