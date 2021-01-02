@@ -21,6 +21,8 @@
   * Rendering
     * [[Materials|Materials]]
     * [[Renderer|Renderer]]
+  * Misc
+    * [[Window|Window]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
   * [[Import a mesh|Import-a-mesh]]
