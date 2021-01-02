@@ -2,7 +2,7 @@
 
 Note that RaZ is ever changing. There are _always_ breaking changes, although I try to mark long-used functionalities as deprecated for a while before removing them permanently.
 
-Feel free to reach out to me (preferably through issues) to ask questions or to make any suggestion. Pull requests will also be appreciated, and reviewed & accepted as soon as possible!
+Feel free to reach out to me (preferably through [discussions](https://github.com/Razakhel/RaZ/discussions) or [issues](https://github.com/Razakhel/RaZ/issues)) to ask questions or to make any suggestion. Pull requests will also be appreciated, and reviewed & accepted as soon as possible!
 
 ## Useful definitions
 
