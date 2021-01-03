@@ -36,8 +36,8 @@ private:
 Unlike Unity, the update method is not implemented in RaZ's components: those are meant to be only data, while the entire logic is made in _systems_. Like components, you can create any system you want as long as they inherit from `Raz::System`.
 
 Much like Unity, there are two different update methods:
-- update() is called once every frame, with a variable time step as a parameter (equivalent to Unity's [Update()](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) & [Time.deltaTime](https://docs.unity3d.com/ScriptReference/Time-deltaTime.html));
-- step() may be called several times per frame, but always with the same time step (equivalent to Unity's [FixedUpdate()](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html) & [Time.fixedDeltaTime](https://docs.unity3d.com/ScriptReference/Time-fixedDeltaTime.html)). This should be used for physics simulations, which require small discrete steps to keep it stable in the long run.
+- `update()` is called once every frame, with a variable time step as a parameter (equivalent to Unity's [`Update()`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) & [`Time.deltaTime`](https://docs.unity3d.com/ScriptReference/Time-deltaTime.html));
+- `step()` may be called several times per frame, but always with the same time step (equivalent to Unity's [`FixedUpdate()`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html) & [`Time.fixedDeltaTime`](https://docs.unity3d.com/ScriptReference/Time-fixedDeltaTime.html)). This should be used for physics simulations, which require small discrete steps to keep it stable in the long run.
 
 Both functions return a boolean. This indicates if the system is still active or not: one of them should return false when the system has finished working, and will never be executed again in the same application run. If no remaining system is active in any world, the application stops by itself.
 
