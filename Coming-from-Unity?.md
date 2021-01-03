@@ -67,8 +67,9 @@ public:
         return true;
     }
 
-    // Should you need fixed updates, you can reimplement this step() function, strictly equivalent to Unity's FixedUpdate()
-    // The delta time here will always be the same value
+    // Should you need fixed updates, you can reimplement this step() function,
+    //  equivalent to Unity's FixedUpdate()
+    // The delta time given here will always be the same value
     bool step(float deltaTime) override {
         // ...
     }
