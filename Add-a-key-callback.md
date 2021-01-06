@@ -1,11 +1,11 @@
 You can easily add a key callback to your window to execute an action on a key input.
 
-The method Window::addKeyCallback() requires to be given a key (available in Raz::Keyboard) and a function; said function must take a float as parameter, indicating the elapsed time from the last frame (commonly called "delta time"). The easiest solution is to pass a lambda, capturing a reference on whatever object you want to apply an action to.
+The method `Window::addKeyCallback()` requires to be given a key (available in `Raz::Keyboard`) and a function; said function must take a float as parameter, indicating the elapsed time from the last frame (commonly called "delta time"). The easiest solution is to pass a lambda, capturing a reference on whatever object you want to apply an action to.
 
 Note that RaZ doesn't handle scan codes yet; the keys are based on the QWERTY layout. As such, with an AZERTY keyboard for example, you must indicate `Raz::Keyboard::W` if you want to use your Z key.
 
 ```cpp
-Raz::Transform transform = ...;
+Raz::Transform& transform = ...;
 
 // Pressing S will apply a translation along -Z
 // Multiplicating by deltaTime allows the movement to appear the same,
@@ -20,7 +20,7 @@ window.addKeyCallback(Raz::Keyboard::D, [&transform] (float deltaTime) {
 });
 ```
 
-A frequency can also be specified when adding a key callback (Input::ALWAYS by default):
+A frequency can also be specified when adding a key callback (`ALWAYS` by default):
 - Raz::Input::ONCE if the action should be executed a single time
 - Raz::Input::ALWAYS if the action should be executed as long as the key is pressed
 
