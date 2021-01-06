@@ -1,4 +1,4 @@
-A Collider is a component containing any shape, to perform collision tests with. Entities without a collider will not be able to react to collisions.
+A Collider is a component containing a shape of any type, to perform collision tests with. Entities without a collider will not be able to react to collisions.
 
 **Important note:** the shape's arguments must be given **relatively to the transform's position**, not in world's coordinates. For example, this sphere collider will always be located _above_ the object:
 
