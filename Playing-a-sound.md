@@ -3,7 +3,8 @@ To be able to play sounds, an AudioSystem must be added to initialize all the ne
 ```cpp
 auto& audio = world.addSystem<Raz::AudioSystem>();
 
-// An AudioSystem can take one parameter: the audio device to be opened. If no parameter is given, the default device is picked
+// An AudioSystem can take one parameter: the audio device to be opened.
+//  If no parameter is given, the default device is picked
 // To recover the available ones, Raz::AudioSystem::recoverDevices() can be called
 ```
 
@@ -33,7 +34,8 @@ sound.setPitch(1.f);
 // A sound can be set to repeat itself when finished playing
 sound.repeat(true); // false to stop repeating
 
-// The elapsed time can be recovered. This is the duration for which the sound has been playing since it started
+// The elapsed time can be recovered. This is the duration for which
+//  the sound has been playing since it started
 float elapsedTime = sound.recoverElapsedTime();
 
 // Finally, a sound's position & velocity can be defined. These, with the Listener's
