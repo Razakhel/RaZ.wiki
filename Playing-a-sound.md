@@ -38,8 +38,8 @@ sound.repeat(true); // false to stop repeating
 //  the sound has been playing since it started
 float elapsedTime = sound.recoverElapsedTime();
 
-// Finally, a sound's position & velocity can be defined. These, with the Listener's
-// position & orientation, are used to make it "sound" like it is actually coming from somewhere
+// Finally, a sound's position & velocity can be defined. These, with the Listener's position
+//  & orientation, are used to make it "sound" like it is actually coming from somewhere
 sound.setPosition(Raz::Vec3f(0.f, 0.f, -1.f));
 sound.setVelocity(Raz::Vec3f(0.f, 0.f, 1.f));
 ```
