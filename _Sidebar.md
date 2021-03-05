@@ -24,6 +24,7 @@
   * Rendering
     * [[Materials|Materials]]
     * [[Renderer|Renderer]]
+    * [[Render graph|Render-graph]]
   * Misc
     * [[Window|Window]]
 * Tutorials
