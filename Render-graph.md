@@ -1,0 +1,45 @@
+A render graph organizes render passes. This allows to perform deferred rendering, applying post effects over the scene.
+
+A RenderSystem always has its own RenderGraph, which must be used directly.
+
+```cpp
+Raz::RenderGraph& renderGraph = renderSystem.getRenderGraph();
+
+// Textures must be declared within the render graph, with the necessary width, height, binding index & colorspace
+// Technically any texture can be used, but doing this makes their lifetime dependent on the graph's
+const Raz::Texture& depthBuffer  = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 0, Raz::ImageColorspace::DEPTH);
+const Raz::Texture& colorBuffer  = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 1, Raz::ImageColorspace::RGBA);
+const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 2, Raz::ImageColorspace::RGB);
+
+// The geometry pass will write to the three textures
+geometryPass.addWriteTexture(depthBuffer);
+geometryPass.addWriteTexture(colorBuffer);
+geometryPass.addWriteTexture(normalBuffer);
+
+// Adding a following SSAO pass, which will run the given shader
+Raz::RenderPass& ssaoPass = renderGraph.addNode(Raz::FragmentShader("ssao.frag"));
+
+// This pass will read from the three previously declared textures. The given strings are the shader's uniforms' names
+ssaoPass.addReadTexture(depthBuffer, "uniSceneBuffers.depth");
+ssaoPass.addReadTexture(colorBuffer, "uniSceneBuffers.color");
+ssaoPass.addReadTexture(normalBuffer, "uniSceneBuffers.normal");
+
+// Passes are depending on each other: the SSAO pass will be executed right after the geometry one
+geometryPass.addChildren(ssaoPass);
+
+// A final texture is created & added as the SSAO's write texture
+const Raz::Texture& ssaoBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 0, Raz::ImageColorspace::RGBA);
+ssaoPass.addWriteTexture(ssaoBuffer);
+
+// A final pass is created, which will apply a blur on the scene; it will read from the previously written texture
+Raz::RenderPass& blurPass = renderGraph.addNode(Raz::FragmentShader("blur.frag"));
+blurPass.addReadTexture(ssaoBuffer, "uniBuffer");
+
+// Each pass contains its own ShaderProgram, which can be used to send uniforms
+blurPass.getProgram().sendUniform("uniKernelSize", 2);
+
+// Finally, the blur pass will follow the SSAO one
+ssaoPass.addChildren(blurPass);
+
+// The setup is now complete, this last pass' output will be displayed!
+```
