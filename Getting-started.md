@@ -8,7 +8,7 @@ To use RaZ, you will need its necessary libraries & headers. To that end, you ca
 
 ## Using RaZ
 
-RaZ is architectured as an ECS. If you already tried using Unity (among many other game engines), you won't be lost.
+RaZ is architectured as an ECS. If you already tried using Unity (among many other game engines), you won't be lost. If you did use Unity before, you can read [that page](https://github.com/Razakhel/RaZ/wiki/Coming-from-Unity) to get you up to speed.
 
 As a general rule, always check [the demos](https://github.com/Razakhel/RaZ/tree/master/examples). The [fullDemo](https://github.com/Razakhel/RaZ/blob/master/examples/fullDemo.cpp) in particular, which is always maintained to include the most of the features.
 
