@@ -39,3 +39,5 @@ Raz::Logger::setLoggingFunction([] (Raz::LoggingLevel level, const std::string& 
 Raz::Logger::error("Message"); // This will print "Error: Message"
 Raz::Logger::info("Message"); // This will print "Message"
 ```
+
+To set it back to its original behavior, just call `Raz::Logger::resetLoggingFunction()`.
