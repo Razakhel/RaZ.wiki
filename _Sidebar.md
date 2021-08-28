@@ -26,6 +26,7 @@
     * [[Renderer|Renderer]]
     * [[Render graph|Render-graph]]
   * Misc
+    * [[Logging|Logging]]
     * [[Window|Window]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
