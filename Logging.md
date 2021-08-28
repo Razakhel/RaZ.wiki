@@ -22,7 +22,7 @@ To change the level, call `Raz::Logger::setLoggingLevel(Raz::LoggingLevel::XXX)`
 
 Logging message with `Logger::debug()` could be abused to print useful developer-relevant information, since these by default do absolutely nothing in Release mode.
 
-If you want the 'debug' logging level messages printed even in Release mode, define `RAZ_FORCE_DEBUG_LOG` when compiling RaZ.
+If you want the 'debug' logging level messages printed even in Release mode, define `RAZ_FORCE_DEBUG_LOG` when compiling RaZ. To do so, you can simply add `-DRAZ_FORCE_DEBUG_LOG=ON` to CMake's generation command.
 
 ### Custom logging function
 
