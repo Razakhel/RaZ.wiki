@@ -2,11 +2,14 @@ Logging can be done by making use of the class `Raz::Logger`. Everything in this
 
 ### Logging levels
 
-Logging levels exist to vary the amount of output. There are currently 5 levels: `none`, `error`, `info`, `debug` and `all`. Each of these include the ones prior to them: for example, setting the level to `debug` will also print all `error` and `info` messages. The special values `none` and `all` respectively disable or enable _every_ logging output.
+Logging levels exist to vary the amount of output. There are currently 6 levels: `none`, `error`, `warning`, `info`, `debug` and `all`. Each of these include the ones prior to them: for example, setting the level to `warning` will print all `error` & `warning` messages, but not `info` & `debug` ones. The special values `none` and `all` respectively disable or enable _every_ logging output.
 
 ```cpp
 // If the logging level is 'error' or higher, will print "[RaZ] [Error] - This is an error message"
 Raz::Logger::error("This is an error message");
+
+// If the logging level is 'warning' or higher, will print "[RaZ] [Warning] - This is a warning message"
+Raz::Logger::warn("This is a warning message");
 
 // If the logging level is 'info' or higher, will print "[RaZ] [Info] - This is an info message"
 Raz::Logger::info("This is an info message");
