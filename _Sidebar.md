@@ -28,6 +28,7 @@
   * Misc
     * [[Logging|Logging]]
     * [[Window|Window]]
+    * [[Overlay|Overlay]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
   * [[Import a mesh|Import-a-mesh]]
