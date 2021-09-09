@@ -33,7 +33,7 @@ Raz::Window& window = render.getWindow(); // A render system possesses the windo
 
 // Currently, shaders must be directly set within a render system; this is not the final wanted behavior and will change someday
 // The following two are the standard ones available in the repo: https://github.com/Razakhel/RaZ/tree/master/shaders
-render.getGeometryProgram().setShaders(Raz::VertexShader("vert.glsl"), Raz::FragmentShader("cook-torrance.glsl"));
+render.getGeometryProgram().setShaders(Raz::VertexShader("common.vert"), Raz::FragmentShader("cook-torrance.frag"));
 ```
 
 Now, we need to add an _entity_. An entity is merely an aggregate of _components_, which will define the entities' behavior.
