@@ -1,3 +1,18 @@
+OBJ meshes can be imported using `Raz::ObjFormat::load()`, which return both a Mesh and a MeshRenderer, and exported with `Raz::ObjFormat::save()`, both from `RaZ/Data/ObjFormat.hpp`.
+
+```cpp
+#include <RaZ/Data/ObjFormat.hpp>
+
+auto [mesh, meshRenderer] = Raz::ObjFormat::load("path/to/mesh.obj");
+
+// Adding the Mesh component is purely optional, unless you want to manipulate its data
+// If you want to render the mesh, the MeshRenderer is however needed
+entity.addComponent<Raz::Mesh>(std::move(mesh));
+entity.addComponent<Raz::MeshRenderer>(std::move(meshRenderer));
+```
+
+---
+
 RaZ handles some unofficial PBR tags for MTL files, as stated on [Wikipedia](https://en.wikipedia.org/wiki/Wavefront_.obj_file#Physically-based_Rendering) and [this blog post](http://exocortex.com/blog/extending_wavefront_mtl_to_support_pbr):
 
 ```
