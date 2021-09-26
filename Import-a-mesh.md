@@ -1,13 +1,22 @@
 To import a mesh, a Raz::Mesh component must be added to an entity.
 
 ```cpp
+#include <RaZ/Data/ObjFormat.hpp> // To load OBJ files
 #include <RaZ/Render/Mesh.hpp>
+#include <RaZ/Render/MeshRenderer.hpp>
 
 // An Application & a World must have been created
 // If not, refer to https://github.com/Razakhel/RaZ/wiki/Setting-up-a-project
 
 Raz::Entity& mesh = world.addEntity();
-mesh.addComponent<Raz::Mesh>("cube.obj");
+
+// To import an OBJ file, Raz::ObjFormat must be used. This returns two components which each have their own uses
+// Note that adding both is not strictly required. Add the Mesh only if you want to manipulate its data,
+//  and/or the MeshRenderer only if you want to render it
+// See https://github.com/Razakhel/RaZ/wiki/OBJ-file-format
+auto [mesh, meshRenderer] = Raz::ObjFormat::load("cube.obj");
+mesh.addComponent<Raz::Mesh>(std::move(mesh));
+mesh.addComponent<Raz::MeshRenderer>(std::move(meshRenderer));
 
 // Don't forget to add a Transform component so that the Mesh can be rendered
 mesh.addComponent<Raz::Transform>(); // Default position is [0, 0, 0]
