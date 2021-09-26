@@ -1,4 +1,4 @@
-OBJ meshes can be imported using `Raz::ObjFormat::load()`, which return both a Mesh and a MeshRenderer, and exported with `Raz::ObjFormat::save()`, both from `RaZ/Data/ObjFormat.hpp`.
+OBJ meshes can be imported using `Raz::ObjFormat::load()`, which returns both a Mesh and a MeshRenderer, and exported with `Raz::ObjFormat::save()`, both from `RaZ/Data/ObjFormat.hpp`.
 
 ```cpp
 #include <RaZ/Data/ObjFormat.hpp>
