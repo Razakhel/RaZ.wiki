@@ -23,6 +23,7 @@
     * [[Collider|Collider]]
   * Rendering
     * [[Materials|Materials]]
+    * [[Mesh renderer|Mesh-renderer]]
     * [[Renderer|Renderer]]
     * [[Render graph|Render-graph]]
   * Misc
