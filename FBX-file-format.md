@@ -1,3 +1,18 @@
+FBX meshes can be imported using `Raz::FbxFormat::load()`, which returns both a Mesh and a MeshRenderer, from `RaZ/Data/FbxFormat.hpp`.
+
+```cpp
+#include <RaZ/Data/FbxFormat.hpp>
+
+auto [mesh, meshRenderer] = Raz::FbxFormat::load("path/to/mesh.fbx");
+
+// Adding the Mesh component is purely optional, unless you want to manipulate its data
+// If you want to render the mesh, the MeshRenderer is however needed
+entity.addComponent<Raz::Mesh>(std::move(mesh));
+entity.addComponent<Raz::MeshRenderer>(std::move(meshRenderer));
+```
+
+---
+
 RaZ supports FBX importation, without materials yet (thus only positions, texcoords, normals & tangents are recovered).
 
 At the time of writing, the latest available version is the 2020.0.1: https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2020-0
