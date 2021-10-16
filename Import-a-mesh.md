@@ -1,8 +1,8 @@
 To import a mesh, a Raz::Mesh component must be added to an entity.
 
 ```cpp
+#include <RaZ/Data/Mesh.hpp>
 #include <RaZ/Data/ObjFormat.hpp> // To load OBJ files
-#include <RaZ/Render/Mesh.hpp>
 #include <RaZ/Render/MeshRenderer.hpp>
 
 // An Application & a World must have been created
