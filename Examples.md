@@ -2,6 +2,14 @@
 | :---------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------: |
 | [![Crytek Sponza](https://i.imgur.com/Tr1nnjV.jpg)](https://i.imgur.com/Tr1nnjV.jpg)            | [![Hyrule's shield](https://i.imgur.com/UZ90KKJ.jpg)](https://i.imgur.com/UZ90KKJ.jpg)                                    |
 
-| [Atmos](https://github.com/Razakhel/Atmos) - Atmospheric simulations using RaZ |
-| :----------------------------------------------------------------------------: |
-| [![Atmos](https://imgur.com/I52D5AK.png)](https://imgur.com/I52D5AK.png)       |
+| [Atmos](https://github.com/Razakhel/Atmos) - Atmospheric simulations using RaZ ([demo](http://razakhel.github.io/Atmos/demo/)) |
+| :----------------------------------------------------------------------------------------------------------------------------: |
+| [![Atmos](https://imgur.com/I52D5AK.png)](https://imgur.com/I52D5AK.png)                                                       |
+
+| [Midgard](https://github.com/Razakhel/Midgard) - Terrain generation using RaZ ([demo](http://razakhel.github.io/Midgard/demo/)) |
+| :-----------------------------------------------------------------------------------------------------------------------------: |
+| [![Midgard](https://imgur.com/esW8H1N.png)](https://imgur.com/esW8H1N.png)                                                      |
+
+| [Yggdrasil](https://github.com/Razakhel/Yggdrasil) - Tree & foliage generation using RaZ |
+| :--------------------------------------------------------------------------------------: |
+| [![Yggdrasil](https://imgur.com/0nwjpgq.png)](https://imgur.com/0nwjpgq.png)             |
