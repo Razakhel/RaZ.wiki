@@ -3,6 +3,8 @@ A render graph organizes render passes. This allows to perform deferred renderin
 A RenderSystem always has its own RenderGraph, which must be used directly.
 
 ```cpp
+#include <RaZ/Render/RenderGraph.hpp>
+
 Raz::RenderGraph& renderGraph = renderSystem.getRenderGraph();
 
 // Textures must be declared within the render graph, with the necessary width, height, binding index & colorspace
