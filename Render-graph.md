@@ -7,9 +7,9 @@ Raz::RenderGraph& renderGraph = renderSystem.getRenderGraph();
 
 // Textures must be declared within the render graph, with the necessary width, height, binding index & colorspace
 // Technically any texture can be used, but doing this makes their lifetime dependent on the graph's
-const Raz::Texture& depthBuffer  = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 0, Raz::ImageColorspace::DEPTH);
-const Raz::Texture& colorBuffer  = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 1, Raz::ImageColorspace::RGBA);
-const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 2, Raz::ImageColorspace::RGB);
+const Raz::Texture& depthBuffer  = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), Raz::ImageColorspace::DEPTH);
+const Raz::Texture& colorBuffer  = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), Raz::ImageColorspace::RGBA);
+const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), Raz::ImageColorspace::RGB);
 
 // The geometry pass will write to the three textures
 geometryPass.addWriteTexture(depthBuffer);
@@ -28,7 +28,7 @@ ssaoPass.addReadTexture(normalBuffer, "uniSceneBuffers.normal");
 geometryPass.addChildren(ssaoPass);
 
 // A final texture is created & added as the SSAO's write texture
-const Raz::Texture& ssaoBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), 0, Raz::ImageColorspace::RGBA);
+const Raz::Texture& ssaoBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), Raz::ImageColorspace::RGBA);
 ssaoPass.addWriteTexture(ssaoBuffer);
 
 // A final pass is created, which will apply a blur on the scene; it will read from the previously written texture
