@@ -1,6 +1,28 @@
 ## Thread pool
 
-TODO
+A thread pool object can be used to execute actions on different threads. The concept of a thread pool is a collection of threads running endlessly, to which you can give actions to execute.
+
+:warning: Do keep in mind that an action pushed to a thread pool is **_not_** blocking, meaning that concurrency issues can arise if care is not taken.
+
+```cpp
+#include <RaZ/Utils/ThreadPool.hpp>
+
+// A thread pool can be created by giving a specific number of threads, or nothing to get the default amount
+Raz::ThreadPool threadPool; // Equivalent to Raz::ThreadPool threadPool(Raz::Threading::getSystemThreadCount());
+
+// Actions can be pushed to the pool using the addAction() member function:
+
+int i = 0;
+threadPool.addAction([&i] () { i = 42; });
+// The variable i will be equal to 42 anytime. However, since it is asynchronous, there is no guarantee
+//  that the value will immediately be set, so using its value now may provoke a data race
+
+threadPool.addAction([&i] () { i = 3; });
+// For the same reason, this other function is dangerous: nothing requires that i will be set first to 42,
+//  then to 3. Specific action must be taken, like setting up a mutex or making i an atomic variable
+```
+
+A "default" thread pool, created with the default thread count & used for other parallel algorithms, is available through `Raz::Threading::getDefaultThreadPool()`.
 
 ## Parallelization
 
@@ -28,3 +50,5 @@ Raz::Threading::parallelize(values, [] (const Raz::Threading::IterRange<std::arr
         ++val;
 });
 ```
+
+These functions block the main thread before exiting, waiting for all threads to finish their tasks, so that you don't have to.
