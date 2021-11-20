@@ -30,6 +30,7 @@
     * [[Logging|Logging]]
     * [[Window|Window]]
     * [[Overlay|Overlay]]
+    * [[Threading|Threading]]
 * Tutorials
   * [[Setting up a project|Setting-up-a-project]]
   * [[Import a mesh|Import-a-mesh]]
