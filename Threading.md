@@ -15,7 +15,7 @@ Raz::ThreadPool threadPool; // Equivalent to Raz::ThreadPool threadPool(Raz::Thr
 int i = 0;
 threadPool.addAction([&i] () { i = 42; });
 // The variable i will be equal to 42 anytime. However, since it is asynchronous, there is no guarantee
-//  that the value will immediately be set, so using it now may provoke a data race
+//  that the value will immediately be set, so using it directly after this call may provoke a data race
 
 threadPool.addAction([&i] () { i = 3; });
 // For the same reason, this other function is dangerous: nothing requires that i will be set first to 42,
