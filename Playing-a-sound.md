@@ -11,7 +11,10 @@ auto& audio = world.addSystem<Raz::AudioSystem>();
 We are now able to import our sound file and play it:
 
 ```cpp
-Raz::Sound sound("test.wav");
+#include <RaZ/Data/WavFormat.hpp>
+
+// An entity must have been created for a Sound component to be added
+auto& sound = entity.addComponent<Raz::Sound>(Raz::WavFormat::load("test.wav"));
 sound.play();
 ```
 
