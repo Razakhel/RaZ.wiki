@@ -11,6 +11,10 @@ entity.addComponent<Raz::Mesh>(std::move(mesh));
 entity.addComponent<Raz::MeshRenderer>(std::move(meshRenderer));
 ```
 
+Concerning the OBJ/MTL import, the related features will be found relatively to the file. As such, writing `mtllib test.mtl` to reference the MTL file available in the same directory as the OBJ you're importing will work just fine. In the same way, if you want to reference in your MTL file the textures available in your `textures/` directory, writing `map_Kd textures/diffuse.png` is the way to go.
+
+_NB: As of now, RaZ supports only PNG & TGA images._
+
 ---
 
 RaZ handles some unofficial PBR tags for MTL files, as stated on [Wikipedia](https://en.wikipedia.org/wiki/Wavefront_.obj_file#Physically-based_Rendering) and [this blog post](http://exocortex.com/blog/extending_wavefront_mtl_to_support_pbr):
