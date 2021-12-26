@@ -10,7 +10,7 @@ To import a mesh, a Raz::Mesh component must be added to an entity.
 
 Raz::Entity& mesh = world.addEntity();
 
-// To import an OBJ file, Raz::ObjFormat must be used. This returns two components which each have their own uses
+// To import a mesh from a file, Raz::MeshFormat can be used. This returns two components which each have their own uses
 // Note that adding both is not strictly required. Add the Mesh only if you want to manipulate its data,
 //  and/or the MeshRenderer only if you want to render it
 // See https://github.com/Razakhel/RaZ/wiki/OBJ-file-format
