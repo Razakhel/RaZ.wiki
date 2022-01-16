@@ -54,8 +54,6 @@ The setup is now complete, this last pass' output will be displayed!
 
 ## Important note
 
-**TL;DR**: Assign only with `addParents/Children()` direct execution dependencies, not buffer dependencies!
-
 Please do keep in mind that a pass executes its children right after it is done. That means you should **only indicate direct dependencies**:
 ```
      / C \
@@ -69,4 +67,4 @@ A   / C - E
  \ B     /
     \ D /
 ```
-This will execute in order: A, B, **E** (:warning:), C then D. This is obviously not what we want.
+This will execute in order: A, B, **E** (:warning:), C then D; this is obviously not what we want. Assign only with `addParents/Children()` direct execution dependencies, not buffer dependencies!
