@@ -29,6 +29,7 @@ const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(
 Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
 ```cpp
 Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
+
 geometryPass.addWriteTexture(depthBuffer);
 geometryPass.addWriteTexture(colorBuffer);
 geometryPass.addWriteTexture(normalBuffer);
