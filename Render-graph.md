@@ -11,12 +11,19 @@ Raz::RenderGraph& renderGraph = renderSystem.getRenderGraph();
 Textures must be declared within the render graph, with the necessary width, height, binding index, colorspace & data type. Technically any texture can be used, but doing this makes their lifetime dependent on the graph's.
 ```cpp
 // A depth buffer always has a floating-point data type; no need to specify one
-const Raz::Texture& depthBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(),
+const Raz::Texture& depthBuffer = renderGraph.addTextureBuffer(window.getWidth(),
+                                                               window.getHeight(),
                                                                Raz::ImageColorspace::DEPTH);
-const Raz::Texture& colorBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(),
-                                                               Raz::ImageColorspace::RGBA, Raz::ImageDataType::FLOAT);
-const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(),
-                                                                Raz::ImageColorspace::RGB, Raz::ImageDataType::BYTE);
+
+const Raz::Texture& colorBuffer = renderGraph.addTextureBuffer(window.getWidth(),
+                                                               window.getHeight(),
+                                                               Raz::ImageColorspace::RGBA,
+                                                               Raz::ImageDataType::FLOAT);
+
+const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(),
+                                                                window.getHeight(),
+                                                                Raz::ImageColorspace::RGB,
+                                                                Raz::ImageDataType::BYTE);
 ```
 
 Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
@@ -38,8 +45,10 @@ nextPass.addReadTexture(normalBuffer, "uniSceneBuffers.normal");
 
 We also associate a write buffer to our pass, so that it outputs a buffer we can reuse afterwards.
 ```cpp
-const Raz::Texture& resultBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(),
-                                                                Raz::ImageColorspace::RGBA, Raz::ImageDataType::FLOAT);
+const Raz::Texture& resultBuffer = renderGraph.addTextureBuffer(window.getWidth(),
+                                                                window.getHeight(),
+                                                                Raz::ImageColorspace::RGBA,
+                                                                Raz::ImageDataType::FLOAT);
 nextPass.addWriteTexture(resultBuffer);
 ```
 
