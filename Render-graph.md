@@ -17,37 +17,55 @@ const Raz::Texture& colorBuffer = renderGraph.addTextureBuffer(window.getWidth()
                                                                Raz::ImageColorspace::RGBA, Raz::ImageDataType::FLOAT);
 const Raz::Texture& normalBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(),
                                                                 Raz::ImageColorspace::RGB, Raz::ImageDataType::BYTE);
+```
 
-// The geometry pass will write to the three textures
+Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
+```cpp
+Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
 geometryPass.addWriteTexture(depthBuffer);
 geometryPass.addWriteTexture(colorBuffer);
 geometryPass.addWriteTexture(normalBuffer);
+```
 
-// Adding a following SSAO pass, which will run the given shader
-Raz::RenderPass& ssaoPass = renderGraph.addNode(Raz::FragmentShader("ssao.frag"));
+We then add a following render pass, which will run the given shader. This pass will read from the three previously declared textures; the given strings are the shader's uniforms' names.
+```cpp
+Raz::RenderPass& nextPass = renderGraph.addNode(Raz::FragmentShader("ssao.frag"));
 
-// This pass will read from the three previously declared textures. The given strings are the shader's uniforms' names
-ssaoPass.addReadTexture(depthBuffer, "uniSceneBuffers.depth");
-ssaoPass.addReadTexture(colorBuffer, "uniSceneBuffers.color");
-ssaoPass.addReadTexture(normalBuffer, "uniSceneBuffers.normal");
+nextPass.addReadTexture(depthBuffer, "uniSceneBuffers.depth");
+nextPass.addReadTexture(colorBuffer, "uniSceneBuffers.color");
+nextPass.addReadTexture(normalBuffer, "uniSceneBuffers.normal");
+```
 
-// Passes are depending on each other: the SSAO pass will be executed right after the geometry one
-geometryPass.addChildren(ssaoPass);
+We also associate a write buffer to our pass, so that it outputs a buffer we can reuse afterwards.
+```cpp
+const Raz::Texture& resultBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(),
+                                                                Raz::ImageColorspace::RGBA, Raz::ImageDataType::FLOAT);
+nextPass.addWriteTexture(resultBuffer);
+```
 
-// A final texture is created & added as the SSAO's write texture
-const Raz::Texture& ssaoBuffer = renderGraph.addTextureBuffer(window.getWidth(), window.getHeight(), Raz::ImageColorspace::RGBA);
-ssaoPass.addWriteTexture(ssaoBuffer);
+Passes are dependent on each other: the above will be executed right after the geometry one. We then set up the dependency accordingly:
+```cpp
+geometryPass.addChildren(nextPass);
+// Strictly equivalent to:
+nextPass.addParents(geometryPass);
+```
 
-// A final pass is created, which will apply a blur on the scene; it will read from the previously written texture
+A final pass is created, which will apply a blur on the scene; it will read from the previously written texture.
+```cpp
 Raz::RenderPass& blurPass = renderGraph.addNode(Raz::FragmentShader("blur.frag"));
-blurPass.addReadTexture(ssaoBuffer, "uniBuffer");
+blurPass.addReadTexture(resultBuffer, "uniBuffer");
+```
 
-// Each pass contains its own ShaderProgram, which can be used to send uniforms
+Each pass contains its own ShaderProgram, which can be used to send uniforms. We here set the blur kernel to 2:
+```cpp
 blurPass.getProgram().sendUniform("uniKernelSize", 2);
+```
 
-// Finally, the blur pass will follow the SSAO one
-ssaoPass.addChildren(blurPass);
-
+Finally, the blur pass will follow the previous one:
+```cpp
+nextPass.addChildren(blurPass);
+// Strictly equivalent to:
+blurPass.addParents(nextPass);
 ```
 
 The setup is now complete, this last pass' output will be displayed!
