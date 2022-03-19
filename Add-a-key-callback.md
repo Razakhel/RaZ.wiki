@@ -7,11 +7,11 @@ Note that RaZ doesn't handle scan codes yet; the keys are based on the QWERTY la
 ```cpp
 Raz::Transform& transform = ...;
 
-// Pressing S will apply a translation along -Z
+// Pressing S will apply a translation along +Z
 // Multiplicating by deltaTime allows the movement to appear the same,
 //  whatever the refresh rate your application executes at
 window.addKeyCallback(Raz::Keyboard::S, [&transform] (float deltaTime) {
-    transform.translate(0.f, 0.f, -0.5f * deltaTime);
+    transform.translate(0.f, 0.f, 0.5f * deltaTime);
 });
 
 // Pressing S will apply a translation along +X
