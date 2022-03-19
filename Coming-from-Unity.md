@@ -8,7 +8,7 @@ The concept of Unity's game objects is actually _entities_. In an ECS, an entity
 
 ```cpp
 // Raz::Application app;
-// Raz::World world = app.addWorld(...);
+// Raz::World& world = app.addWorld(...);
 
 // Here's your GameObject!
 Raz::Entity& entity = world.addEntity();
