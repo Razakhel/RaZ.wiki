@@ -11,8 +11,7 @@ The concept of Unity's game objects is actually _entities_. In an ECS, an entity
 // Raz::World& world = app.addWorld(...);
 
 // Here's your GameObject!
-Raz::Entity& entity = world.addEntity();
-entity.addComponent<Raz::Transform>();
+Raz::Entity& entity = world.addEntityWithComponent<Raz::Transform>();
 ```
 
 ## Components
