@@ -26,6 +26,7 @@
     * [[Mesh renderer|Mesh-renderer]]
     * [[Renderer|Renderer]]
     * [[Render graph|Render-graph]]
+    * [[Shaders|Shaders]]
   * Misc
     * [[Logging|Logging]]
     * [[Window|Window]]
