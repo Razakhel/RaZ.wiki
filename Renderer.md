@@ -4,7 +4,7 @@ This class is meant to be as independent as possible, to be eventually used in a
 
 The Renderer should be the sole entry point to every direct call to the API. If any feature is missing, consider [submitting a pull request](https://github.com/Razakhel/RaZ/compare) or [opening an issue](https://github.com/Razakhel/RaZ/issues/new).
 
-Note however that when possible, functions from RaZ objects should _always_ be preferred (like `ShaderProgram::sendUniform()`, `Shader::compile()`, etc). Those functions may do additional checks and forces objects to be used like they should.
+Note however that when possible, functions from RaZ objects should _always_ be preferred (like `ShaderProgram::sendUniform()`, `Shader::compile()`, etc). Those functions may do additional checks and force objects to be used like they should.
 
 ## Error checking
 
