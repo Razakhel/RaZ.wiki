@@ -30,10 +30,6 @@ Now that both exist, your application will use _systems_. You can always define 
 auto& render = world.addSystem<Raz::RenderSystem>(1280, 720, "Example");
 
 Raz::Window& window = render.getWindow(); // A render system possesses the window; we will need it later
-
-// Currently, shaders must be directly set within a render system; this is not the final wanted behavior and will change someday
-// The following two are the standard ones available in the repo: https://github.com/Razakhel/RaZ/tree/master/shaders
-render.getGeometryProgram().setShaders(Raz::VertexShader("common.vert"), Raz::FragmentShader("cook-torrance.frag"));
 ```
 
 Now, we need to add an _entity_. An entity is merely an aggregate of _components_, which will define the entities' behavior.
