@@ -22,4 +22,4 @@ directionalLight.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Type
                                           Raz::Vec3f(0.f,  1.f, 1.f)); // Color (RGB)
 ```
 
-Default shaders allow up to ten lights.
+Default shaders allow up to 100 lights.
