@@ -41,6 +41,6 @@ Likewise, all it should take under macOS is to install OpenAL's package: `brew i
 
 ### Troubleshooting
 
-This page may not always be up to date. In case finding your OpenAL installation fails, check the [FindOpenAL CMake package](https://github.com/Razakhel/RaZ/blob/audio/cmake/FindOpenAL.cmake) to check the paths it is searched from.
+This page may not always be up to date. In case finding your OpenAL installation fails, check the [FindOpenAL CMake package](https://github.com/Razakhel/RaZ/blob/master/cmake/FindOpenAL.cmake) to check the paths it is searched from.
 
 As always, never hesitate to [open an issue](https://github.com/Razakhel/RaZ/issues/new) or, even better, [submit your own changes](https://github.com/Razakhel/RaZ/compare). That would be a great help!
