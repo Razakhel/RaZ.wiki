@@ -20,6 +20,22 @@ At the time of writing, it is tested with (and is assumed to be compatible with 
 
 ***Writing in progress.***
 
+### Building tests with MinGW
+
+Linking time with Catch [may be a serious issue](https://github.com/catchorg/Catch2/issues/1205), as it can take several minutes to link the unit tests. This seems to happen only with the `-O0` flag (thus in Debug mode), and is apparently directly related to MinGW.
+
+A seemingly functional workaround for this is to use the `lld` linker, which can be done by giving the `-fuse-ld=lld` option to MinGW. This can be done through CMake, by specifying the following command at generation: `-DCMAKE_CXX_FLAGS=-fuse-ld=lld`.
+
+In some cases, the linking step may also simply fail giving the following error:
+```
+Main.cpp.obj: too many sections (35786)
+Fatal error: can't write 99 bytes to section .text of Main.cpp.obj: 'file too big'
+```
+
+If that happens, simply add the flag `-Wa,-mbig-obj` to MinGW: `-DCMAKE_CXX_FLAGS="-Wa,-mbig-obj -fuse-ld=lld"`.
+
+### Installation
+
 Installing RaZ on Windows can be made from the RaZ build directory by executing the command `cmake --build . --target install`.
 
 By default, the install location is `C:\RaZ`. Feel free to move the installed files wherever you see fit, or directly into the directory you want by modifying the CMAKE_INSTALL_PREFIX variable (beware that depending on the location, you may be required to execute the installation as an administrator).
@@ -29,6 +45,8 @@ By default, the install location is `C:\RaZ`. Feel free to move the installed fi
 Building RaZ requires a C++17-capable compiler (GCC 7+ or Clang 4/5+).
 
 ***Writing in progress.***
+
+### Installation
 
 Installing RaZ on Linux can be made from the RaZ build directory by executing either the command `make install` or `cmake --build . --target install`.
 
