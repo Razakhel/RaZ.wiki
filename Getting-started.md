@@ -48,7 +48,7 @@ Great, we have a camera... But there's not much to see, is it? Let's add another
 ```cpp
 // An entity can be directly created with a component; that one will also need a Transform, so let's add it in-place
 Raz::Entity& mesh = world.addEntityWithComponent<Raz::Transform>();
-mesh.addComponent<Raz::Mesh>("ball.obj");
+mesh.addComponent<Raz::MeshRenderer>(Raz::MeshFormat::load("ball.obj").second);
 ```
 
 Now that we should be able to see something, let's try running the application:
