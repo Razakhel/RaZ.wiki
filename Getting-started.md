@@ -33,7 +33,7 @@ Raz::Window& window = render.getWindow(); // A render system possesses the windo
 ```
 
 Now, we need to add an _entity_. An entity is merely an aggregate of _components_, which will define the entities' behavior.
-Every system has a predefined set of components that it accepts. In our case, as the time of writing, the render system accepts components of type Mesh, Light & Camera. Let's then add a Camera:
+Every system has a predefined set of components that it accepts. In our case, as the time of writing, the render system accepts components of type MeshRenderer, Light & Camera. Let's then add a Camera:
 ```cpp
 Raz::Entity& camera = world.addEntity();
 
@@ -44,10 +44,13 @@ camera.addComponent<Raz::Camera>(window.getWidth(), window.getHeight());
 camera.addComponent<Raz::Transform>(Raz::Vec3f(0.f, 0.f, -5.f));
 ```
 
-Great, we have a camera... But there's not much to see, is it? Let's add another entity with a Mesh:
+Great, we have a camera... But there's not much to see, is it? Let's add another entity with a MeshRenderer:
 ```cpp
 // An entity can be directly created with a component; that one will also need a Transform, so let's add it in-place
 Raz::Entity& mesh = world.addEntityWithComponent<Raz::Transform>();
+
+// Importing a mesh file & recovering its MeshRenderer part
+// The Mesh can be added to the entity as well, should you need to keep the geometry
 mesh.addComponent<Raz::MeshRenderer>(Raz::MeshFormat::load("ball.obj").second);
 ```
 
