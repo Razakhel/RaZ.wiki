@@ -51,6 +51,7 @@ Raz::Entity& mesh = world.addEntityWithComponent<Raz::Transform>();
 
 // Importing a mesh file & recovering its MeshRenderer part
 // The Mesh can be added to the entity as well, should you need to keep the geometry
+// For more information, see: https://github.com/Razakhel/RaZ/wiki/Import-a-mesh
 mesh.addComponent<Raz::MeshRenderer>(Raz::MeshFormat::load("ball.obj").second);
 ```
 
