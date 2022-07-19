@@ -48,7 +48,7 @@ public:
         //  one of these components can be processed in update() and/or step()
         // If all the accepted components are removed from an entity, it will be
         //  automatically unlinked from this system
-        m_acceptedComponents.setBit(Raz::Component::getId<CustomComponent>());
+        registerComponents<CustomComponent>();
     }
 
     // Reimplement this update() function if you need a non-fixed update; this is the case for most usages
