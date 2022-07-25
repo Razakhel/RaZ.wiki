@@ -51,7 +51,7 @@ Raz::Threading::parallelize(0, values.size(), [&values] (const Raz::Threading::I
 Raz::Threading::parallelize(values, [] (const Raz::Threading::IterRange<std::array<int, 5>::iterator>& range) {
     for (int& val : range)
         ++val;
-});
+}, 4);
 ```
 
 These functions block the main thread before exiting, waiting for all threads to finish their tasks, so that you don't have to.
