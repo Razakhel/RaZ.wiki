@@ -39,13 +39,15 @@ std::array<int, 5> values = { 1, 2, 3, 4, 5 };
 // Incrementing all elements in the array on multiple threads
 // No overlap between values is created, making this function thread safe for the given collection
 // This of course works even when giving a number of threads not divisible by the collection's size
-Raz::Threading::parallelize(values, [&values] (const Raz::Threading::IndexRange& range) {
+Raz::Threading::parallelize(0, values.size(), [&values] (const Raz::Threading::IndexRange& range) {
     for (std::size_t i = range.beginIndex; i < range.endIndex; ++i)
         ++values[i];
 }, 4);
 
 // Like the above, but with iterators
-Raz::Threading::parallelize(values, [] (const Raz::Threading::IterRange<std::array<int, 5>>& range) {
+// You can also give two iterators to iterate over. Below, 'values' could have been replaced to 'values.begin(), values.end()'
+// Strongly consider the use of 'const auto& range' instead of specifying the whole type
+Raz::Threading::parallelize(values, [] (const Raz::Threading::IterRange<std::array<int, 5>::iterator>& range) {
     for (int& val : range)
         ++val;
 });
