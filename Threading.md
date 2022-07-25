@@ -45,7 +45,8 @@ Raz::Threading::parallelize(0, values.size(), [&values] (const Raz::Threading::I
 }, 4);
 
 // Like the above, but with iterators
-// You can also give two iterators to iterate over. Below, 'values' could have been replaced to 'values.begin(), values.end()'
+// You can also give two iterators to iterate over. In the example below, 'values' could have
+//   been strictly replaced by 'values.begin(), values.end()'
 // Strongly consider the use of 'const auto& range' instead of specifying the whole type
 Raz::Threading::parallelize(values, [] (const Raz::Threading::IterRange<std::array<int, 5>::iterator>& range) {
     for (int& val : range)
