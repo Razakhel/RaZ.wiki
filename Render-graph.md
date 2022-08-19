@@ -27,6 +27,8 @@ const auto normalBuffer = Raz::Texture::create(window.getWidth(),
 ```
 
 Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
+
+⚠️ **Important note:** as of now, write color textures must be added in the exact order the shaders expect them to be written. For example, in the default shaders, the color is bound to the index 0 while the normal is at index 1; this does mean that they must be set in this order: first the color buffer, then the normal one. I agree this is not an intuitive behavior, and will most likely change in the future.
 ```cpp
 Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
 
