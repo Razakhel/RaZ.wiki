@@ -10,14 +10,14 @@ Raz::RenderGraph& renderGraph = renderSystem.getRenderGraph();
 
 Textures must be created through `Raz::Texture::create()`. They will be shared among all passes that use them.
 ```cpp
-// A depth buffer always has a floating-point data type; no need to specify one
+// A depth buffer always has a floating-point data type, no need to specify it
 const auto depthBuffer = Raz::Texture::create(window.getWidth(),
                                               window.getHeight(),
                                               Raz::ImageColorspace::DEPTH);
 
 const auto colorBuffer = Raz::Texture::create(window.getWidth(),
                                               window.getHeight(),
-                                              Raz::ImageColorspace::RGBA,
+                                              Raz::ImageColorspace::RGB,
                                               Raz::ImageDataType::FLOAT);
 
 const auto normalBuffer = Raz::Texture::create(window.getWidth(),
