@@ -28,13 +28,13 @@ const auto normalBuffer = Raz::Texture::create(window.getWidth(),
 
 Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
 
-⚠️ **Important note:** as of now, write non-depth textures must be added in the exact order the shaders expect them to be written. For example, in the default shaders, the color is bound to the index 0 while the normal is at index 1; this does mean that they must be set in this order: first the color buffer, then the normal one. I agree this is not an intuitive behavior, especially since you have to assign intermediate textures (you can't get the normal without setting the color); because of this, it will most likely change in the near future.
+⚠️ **Important note:** write color textures must be given the index the shaders write them. For example, in the default shaders, the fragment color is bound to the index 0 while the normal is at index 1, which are the indices you need to give them.
 ```cpp
 Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
 
-geometryPass.addWriteTexture(depthBuffer);
-geometryPass.addWriteTexture(colorBuffer);
-geometryPass.addWriteTexture(normalBuffer);
+geometryPass.setWriteDepthTexture(depthBuffer);
+geometryPass.addWriteColorTexture(colorBuffer, 0);
+geometryPass.addWriteColorTexture(normalBuffer, 1);
 ```
 
 We then add a following render pass, which will run the given shader. This pass will read from the three previously declared textures; the given strings are the shader's uniforms' names.
