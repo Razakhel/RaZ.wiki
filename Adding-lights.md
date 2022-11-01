@@ -8,9 +8,9 @@ RaZ supports for now two types of lights:
 // White point light, floating above the ground
 
 Raz::Entity& pointLight = world.addEntityWithComponent<Raz::Transform>(Raz::Vec3f(0.f, 1.f, 0.f));
-pointLight.addComponent<Raz::Light>(Raz::LightType::POINT, // Type
-                                    1.f,                   // Energy
-                                    Raz::Vec3f(1.f));      // Color(RGB)
+pointLight.addComponent<Raz::Light>(Raz::LightType::POINT,    // Type
+                                    1.f,                      // Energy
+                                    Raz::ColorPreset::White); // Color (RGB)
 
 // Cyan directional light, pointing to the bottom left
 
@@ -19,7 +19,7 @@ Raz::Entity& directionalLight = world.addEntity();
 directionalLight.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Type
                                           Raz::Vec3f(-1.f, -1.f, 0.f), // Direction
                                           1.f,                         // Energy
-                                          Raz::Vec3f(0.f,  1.f, 1.f)); // Color (RGB)
+                                          Raz::Vec3f(0.f, 1.f, 1.f));  // Color (RGB); can be replaced here by Raz::ColorPreset::Cyan
 ```
 
 Default shaders allow up to 100 lights.
