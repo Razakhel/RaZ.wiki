@@ -8,27 +8,28 @@ A RenderSystem always has its own RenderGraph, which must be used directly.
 Raz::RenderGraph& renderGraph = renderSystem.getRenderGraph();
 ```
 
-Textures must be created through `Raz::Texture::create()`. They will be shared among all passes that use them.
+Textures must be created through `Raz::Texture2D::create()`. They will be shared among all passes that use them.
 ```cpp
 // A depth buffer always has a floating-point data type, no need to specify it
-const auto depthBuffer = Raz::Texture::create(window.getWidth(),
-                                              window.getHeight(),
-                                              Raz::ImageColorspace::DEPTH);
+const auto depthBuffer = Raz::Texture2D::create(window.getWidth(),
+                                                window.getHeight(),
+                                                Raz::ImageColorspace::DEPTH);
 
-const auto colorBuffer = Raz::Texture::create(window.getWidth(),
-                                              window.getHeight(),
-                                              Raz::ImageColorspace::RGB,
-                                              Raz::ImageDataType::FLOAT);
+const auto colorBuffer = Raz::Texture2D::create(window.getWidth(),
+                                                window.getHeight(),
+                                                Raz::ImageColorspace::RGB,
+                                                Raz::ImageDataType::FLOAT);
 
-const auto normalBuffer = Raz::Texture::create(window.getWidth(),
-                                               window.getHeight(),
-                                               Raz::ImageColorspace::RGB,
-                                               Raz::ImageDataType::BYTE);
+const auto normalBuffer = Raz::Texture2D::create(window.getWidth(),
+                                                 window.getHeight(),
+                                                 Raz::ImageColorspace::RGB,
+                                                 Raz::ImageDataType::BYTE);
 ```
 
 Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
 
 ⚠️ **Important note:** write color textures must be given the index the shaders write them. For example, in the default shaders, the fragment color is bound to the index 0 while the normal is at index 1, which are the indices you need to give them.
+
 ```cpp
 Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
 
@@ -48,10 +49,10 @@ nextPass.addReadTexture(normalBuffer, "uniSceneBuffers.normal");
 
 We also associate a write buffer to our pass, so that it outputs a buffer we can reuse afterwards.
 ```cpp
-const auto resultBuffer = Raz::Texture::create(window.getWidth(),
-                                               window.getHeight(),
-                                               Raz::ImageColorspace::RGBA,
-                                               Raz::ImageDataType::FLOAT);
+const auto resultBuffer = Raz::Texture2D::create(window.getWidth(),
+                                                 window.getHeight(),
+                                                 Raz::ImageColorspace::RGBA,
+                                                 Raz::ImageDataType::FLOAT);
 nextPass.addWriteTexture(resultBuffer);
 ```
 
