@@ -44,7 +44,6 @@ Raz::Threading::parallelize(0, values.size(), [&values] (const Raz::Threading::I
         ++values[i];
 }, 4);
 
-// Like the above, but with iterators
 // You can also give two iterators to iterate over. In the example below, 'values' could have
 //   been strictly replaced by 'values.begin(), values.end()'
 // Strongly consider the use of 'const auto& range' instead of specifying the whole type
