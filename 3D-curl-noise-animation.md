@@ -2,7 +2,7 @@ As the time of writing (2022-11-06, commit [fa6b4a6](https://github.com/Razakhel
 
 [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/v2sskcFdpDs/0.jpg)](https://www.youtube.com/watch?v=v2sskcFdpDs)
 
-Please note that to run this program, you need to have a GPU supporting at least OpenGL 4.3 or the `GL_ARB_compute_shader` extension.
+Please note that this program uses compute shaders; to run it, you need to have a GPU supporting at least OpenGL 4.3 or the `GL_ARB_compute_shader` extension.
 
 ### main.cpp
 
