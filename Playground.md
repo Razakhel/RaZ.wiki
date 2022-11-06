@@ -1,1 +1,3 @@
 In this section will be presented (hopefully cool) demonstrations of any kind of algorithm using the engine. These will all have an associated video on my [YouTube channel's playlist](https://www.youtube.com/playlist?list=PLLYADJ7Ri6mURjJka9ZscOH8JBRi9lEne). Do not hesitate to subscribe to the channel to not miss any future video!
+
+Please note that all code shown in any page of this section is not intended to be absolutely perfect. These are experiments, and although I always mind code quality, I may miss small issues or intendedly avoid spending time doing not critical optimizations.
