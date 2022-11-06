@@ -41,5 +41,7 @@
   * [[Create an overlay|Create-an-overlay]]
   * [[Playing a sound|Playing-a-sound]]
   * [[Coming from Unity|Coming-from-Unity]]
+* [[Playground|Playground]]
+  * [[3D curl noise animation|3D-curl-noise-animation]]
 * Debug
   * [[Use RaZ's pretty printers|Use-RaZ's-pretty-printers]]
