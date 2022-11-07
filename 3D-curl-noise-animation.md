@@ -142,7 +142,7 @@ int main() {
 }
 ```
 
-### [perlin_noise_3d.com](https://github.com/Razakhel/RaZ/blob/fa6b4a6f3d1dcb1bfeb4b13907b984fa90f031e3/shaders/perlin_noise_3d.comp)
+### [perlin_noise_3d.comp](https://github.com/Razakhel/RaZ/blob/fa6b4a6f3d1dcb1bfeb4b13907b984fa90f031e3/shaders/perlin_noise_3d.comp)
 
 ```glsl
 layout(local_size_x = 1, local_size_y = 1, local_size_x = 1) in;
