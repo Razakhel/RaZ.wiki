@@ -1,3 +1,7 @@
+Below are presented several examples of projects or demos I or others have done. To see more impressive and exotic examples, do not hesitate to check out the [Playground](https://github.com/Razakhel/RaZ/wiki/Playground) section of this wiki!
+
+---
+
 | [Crytek Sponza](https://casual-effects.com/g3d/data10/index.html#mesh6) - Blinn-Phong rendering | [Hylian shield](https://www.cgtrader.com/free-3d-models/military/melee/hylian-shield) - Cook-Torrance (PBR) rendering ([demo](http://razakhel.github.io/RaZ/demo/)) |
 | :---------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | [![Crytek Sponza](https://i.imgur.com/Tr1nnjV.jpg)](https://i.imgur.com/Tr1nnjV.jpg)            | [![Hyrule's shield](https://i.imgur.com/UZ90KKJ.jpg)](https://i.imgur.com/UZ90KKJ.jpg)                                                                                  |
