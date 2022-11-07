@@ -69,7 +69,7 @@ int main() {
 
       vec3 currentPos = imageLoad(uniParticlesPos, pixelCoords).xyz;
 
-      // Assigning the initial particles' positions
+      // Assigning the particles' initial positions
       if (currentPos == vec3(0.0))
         currentPos = vec3(pixelCoords) - vec3(imgDims) / 2.0;
 
