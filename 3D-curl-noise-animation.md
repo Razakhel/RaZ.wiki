@@ -52,7 +52,6 @@ int main() {
   Raz::ComputeShaderProgram perlinNoise(Raz::ComputeShader("perlin_noise_3d.comp"));
   perlinNoise.use();
   perlinNoise.sendUniform("uniNoiseFactor", 0.05f); // 0.1f gives an even more impressive result
-  perlinNoise.sendUniform("uniOctaveCount", 1);
   perlinNoise.execute(textureSize, textureSize, textureDepth);
 
   Raz::ComputeShaderProgram curlNoise(Raz::ComputeShader("curl_noise_3d.comp"));
