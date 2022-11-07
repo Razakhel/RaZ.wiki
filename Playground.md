@@ -2,6 +2,6 @@ In this section will be presented (hopefully cool) demonstrations of any kind of
 
 Please note that all code shown in any page of this section is not intended to be absolutely perfect. These are experiments, and although I always mind code quality, I may miss small issues or intendedly avoid spending time doing not critical optimizations.
 
-|     | Description |
-|:---:|:-----------:|
+| Video | Description |
+|:-----:|:-----------:|
 | [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/v2sskcFdpDs/2.jpg)](https://www.youtube.com/watch?v=v2sskcFdpDs) | [3D curl noise animation](https://github.com/Razakhel/RaZ/wiki/3D-curl-noise-animation) |
