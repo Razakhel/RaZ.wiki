@@ -4,4 +4,4 @@ Please note that all code shown in any page of this section is not intended to b
 
 |     | Description |
 |:---:|:-----------:|
-| [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/v2sskcFdpDs/2.jpg)](https://github.com/Razakhel/RaZ/wiki/3D-curl-noise-animation) | 3D curl noise animation |
+| [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/v2sskcFdpDs/2.jpg)](https://www.youtube.com/watch?v=v2sskcFdpDs) | [3D curl noise animation](https://github.com/Razakhel/RaZ/wiki/3D-curl-noise-animation) |
