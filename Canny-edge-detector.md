@@ -51,7 +51,7 @@ int main() {
   const auto depthBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::DEPTH);
   const auto colorBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB);
 
-  geometryPass.setWriteDepthTexture(depthBuffer); // A depth buffer is always needed
+  geometryPass.setWriteDepthTexture(depthBuffer);
   geometryPass.addWriteColorTexture(colorBuffer, 0);
 
   auto& blur = renderGraph.addRenderProcess<Raz::GaussianBlurRenderProcess>();
