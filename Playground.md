@@ -5,3 +5,4 @@ Please note that all code shown in any page of this section is not intended to b
 | Video | Wiki page |
 |:-----:|:---------:|
 | [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/v2sskcFdpDs/default.jpg)](https://www.youtube.com/watch?v=v2sskcFdpDs) | [3D curl noise animation](https://github.com/Razakhel/RaZ/wiki/3D-curl-noise-animation) |
+| [![RaZ Playground - Canny edge detector](https://img.youtube.com/vi/q8_6n2VwOlw/default.jpg)](https://www.youtube.com/watch?v=q8_6n2VwOlw) | [Canny edge detector](https://github.com/Razakhel/RaZ/wiki/Canny-edge-detector) |
