@@ -43,5 +43,7 @@
   * [[Coming from Unity|Coming-from-Unity]]
 * [[Playground|Playground]]
   * [[3D curl noise animation|3D-curl-noise-animation]]
+  * [[Canny edge detector|Canny-edge-detector]]
+  * [[RGB Sobel filter|RGB-Sobel-filter]]
 * Debug
   * [[Use RaZ's pretty printers|Use-RaZ's-pretty-printers]]
