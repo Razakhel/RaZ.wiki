@@ -1,3 +1,7 @@
+⚠️ This page is a work in progress; the code presented here may not work as expected, or at all.
+
+---
+
 As the time of writing (2022-11-10, commit [2ed7303](https://github.com/Razakhel/RaZ/commit/2ed7303fc767387fec7c0a1c4d2566b9909524cf)), the following files give the result shown in this video:
 
 [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/q8_6n2VwOlw/0.jpg)](https://www.youtube.com/watch?v=q8_6n2VwOlw)
