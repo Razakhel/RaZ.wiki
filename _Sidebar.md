@@ -43,6 +43,7 @@
   * [[Coming from Unity|Coming-from-Unity]]
 * [[Playground|Playground]]
   * [[3D curl noise animation|3D-curl-noise-animation]]
+  * [[Lightning effect|Lightning-effect]]
   * [[Canny edge detector|Canny-edge-detector]]
   * [[RGB Sobel filter|RGB-Sobel-filter]]
 * Debug
