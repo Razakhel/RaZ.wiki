@@ -1,4 +1,4 @@
-As the time of writing (2022-11-13, commit [af8f89a](https://github.com/Razakhel/RaZ/commit/af8f89a84eb25c007b75e66db50e547b9efa4f64)), the following files give the result shown in this video:
+As the time of writing (2022-11-13, commit [d75e0f0](https://github.com/Razakhel/RaZ/commit/d75e0f0f1432b7733af34c92788ccb15eba6d7a4)), the following files give the result shown in this video:
 
 [![RaZ Playground - Lightning effect](https://img.youtube.com/vi/ToC0_7dRDOE/0.jpg)](https://www.youtube.com/watch?v=ToC0_7dRDOE)
 
@@ -51,7 +51,7 @@ int main() {
   Raz::Entity& camera = world.addEntityWithComponent<Raz::Transform>(Raz::Vec3f(0.f, 0.f, 5.f));
   camera.addComponent<Raz::Camera>(window.getWidth(), window.getHeight());
 
-  Raz::Texture1DPtr noiseTexture = Raz::Texture1D::create(textureSize, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT);
+  Raz::Texture1DPtr noiseTexture = Raz::Texture1D::create(textureSize, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT16);
   Raz::Renderer::bindImageTexture(0, noiseTexture->getIndex(), 0, false, 0, Raz::ImageAccess::WRITE, Raz::ImageInternalFormat::R16F);
 
   Raz::ComputeShaderProgram noise(Raz::ComputeShader("perlin_noise_1d.comp"));
@@ -189,7 +189,7 @@ int main() {
   // As of now, the SSR is not available yet on the main branch. The following code will be updated later to use it
 
   const auto depthBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::DEPTH);
-  const auto colorBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB, Raz::TextureDataType::FLOAT);
+  const auto colorBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB, Raz::TextureDataType::FLOAT16);
 
   Raz::RenderPass& geometryPass = render.getGeometryPass();
 
