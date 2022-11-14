@@ -122,7 +122,6 @@ int main() {
     in MeshInfo tessMeshInfo[];
 
     uniform sampler1D uniNoiseMap;
-    uniform float uniLineCount = 1.0;
     uniform float uniSmoothness = 1.0;
     uniform float uniHeight = 1.0;
     uniform float uniSpeed = 1.0;
