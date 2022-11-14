@@ -1,4 +1,4 @@
-As the time of writing (2022-11-13, commit [d75e0f0](https://github.com/Razakhel/RaZ/commit/d75e0f0f1432b7733af34c92788ccb15eba6d7a4)), the following files give the result shown in this video:
+As the time of writing (2022-11-14, commit [d75e0f0](https://github.com/Razakhel/RaZ/commit/d75e0f0f1432b7733af34c92788ccb15eba6d7a4)), the following files give the result shown in this video:
 
 [![RaZ Playground - Lightning effect](https://img.youtube.com/vi/ToC0_7dRDOE/0.jpg)](https://www.youtube.com/watch?v=ToC0_7dRDOE)
 
