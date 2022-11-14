@@ -176,6 +176,11 @@ int main() {
 
   lightningMat.setTexture(noiseTexture, "uniNoiseMap");
 
+  // Sending initial values
+  lightningMat.getProgram().use();
+  lightningMat.getProgram().sendUniform("uniHeight", 0.15f);
+  lightningMat.getProgram().sendUniform("uniSmoothness", 0.035f);
+
   ////////////////////
   // Post processes //
   ////////////////////
@@ -211,10 +216,9 @@ int main() {
                                                                                                                               0.1f,
                                                                                                                               Raz::ColorPreset::MediumBlue);
 
-  // Sending initial values
-  lightningMat.getProgram().use();
-  lightningMat.getProgram().sendUniform("uniHeight", 0.15f);
-  lightningMat.getProgram().sendUniform("uniSmoothness", 0.035f);
+  ///////////////////
+  // Key callbacks //
+  ///////////////////
 
   int lineCount = 1;
 
