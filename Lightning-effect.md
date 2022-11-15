@@ -128,13 +128,13 @@ int main() {
     uniform float uniSpeed = 1.0;
     uniform float uniTime;
 
-    layout(std140) uniform uboCameraMatrices {
-      mat4 viewMat;
-      mat4 invViewMat;
-      mat4 projectionMat;
-      mat4 invProjectionMat;
-      mat4 viewProjectionMat;
-      vec3 cameraPos;
+    layout(std140) uniform uboCameraInfo {
+      mat4 uniViewMat;
+      mat4 uniInvViewMat;
+      mat4 uniProjectionMat;
+      mat4 uniInvProjectionMat;
+      mat4 uniViewProjectionMat;
+      vec3 uniCameraPos;
     };
 
     out MeshInfo vertMeshInfo;
@@ -168,9 +168,9 @@ int main() {
 
       // Small hack to "fix" SSR by setting the normal pointing to the camera. This sort of prevents finding a reflection
       //  since nothing can exist between the point and the camera, thus displaying the line as-is
-      vertMeshInfo.vertTBNMatrix[2] = normalize(cameraPos - vertPos);
+      vertMeshInfo.vertTBNMatrix[2] = normalize(uniCameraPos - vertPos);
 
-      gl_Position = viewProjectionMat * vec4(vertPos, 1.0);
+      gl_Position = uniViewProjectionMat * vec4(vertPos, 1.0);
     }
   )"));
   lightningMat.getProgram().link();
