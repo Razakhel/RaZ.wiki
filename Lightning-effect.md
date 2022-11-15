@@ -1,4 +1,4 @@
-As the time of writing (2022-11-14, commit [d75e0f0](https://github.com/Razakhel/RaZ/commit/d75e0f0f1432b7733af34c92788ccb15eba6d7a4)), the following files give the result shown in this video:
+As the time of writing (2022-11-15, commit [aa5d622](https://github.com/Razakhel/RaZ/commit/aa5d622daf1a44cec1b5664b25a4dd8f6a791618)), the following files give the result shown in this video:
 
 [![RaZ Playground - Lightning effect](https://img.youtube.com/vi/ToC0_7dRDOE/0.jpg)](https://www.youtube.com/watch?v=ToC0_7dRDOE)
 
@@ -33,8 +33,8 @@ int main() {
 
   auto& render = world.addSystem<Raz::RenderSystem>(1280, 720, "RaZ");
 
-  if (!Raz::Renderer::checkVersion(4, 0)) {
-    throw std::runtime_error("Error: Tessellation is only available with an OpenGL 4.0 context or above; "
+  if (!Raz::Renderer::checkVersion(4, 0) && !Raz::Renderer::isExtensionSupported("GL_ARB_tessellation_shader")) {
+    throw std::runtime_error("Error: Tessellation is only available with an OpenGL 4.0 context or above, or with the 'GL_ARB_tessellation_shader' extension; "
                              "please update your graphics drivers or try on another computer");
   }
 
