@@ -96,7 +96,6 @@ int main() {
           } else if (imageLoad(uniBuffer, pixelCoords - ivec2(-1, 1)).rgb == vec3(0.0)) {
             imageStore(uniBuffer, pixelCoords - ivec2(-1, 1), vec4(currentFrag, 1.0));
             currentFrag = vec3(0.0);
-            //imageStore(uniBuffer, pixelCoords - ivec2(-1, 1), vec4((vec2(pixelCoords - ivec2(-1, 1)) * invImgDims).xyy, 1.0));
           }
         }
       }
