@@ -1,8 +1,16 @@
-![RaZ - Falling sand GIF](https://imgur.com/28MPjWw.gif)
-
-:warning: Since everything is computed within a single texture, the result may vary (and can be broken entirely) depending on your driver; to avoid this, two buffers should be used in turn. It would be possible to read from and write to an 32-bit integer image in the compute shader to make use of [atomic operations](https://www.khronos.org/opengl/wiki/Image_Load_Store#Atomic_operations), and output color from the fragment shader. This however would most likely not solve random accesses between neighbouring pixels.
+:warning: This program may not run as shown on your own computer: since everything is computed within a single texture, the result may vary (and can be broken entirely) depending on your driver; to avoid this, two buffers should be used in turn. It would be possible to read from and write to an 32-bit integer image in the compute shader to make use of [atomic operations](https://www.khronos.org/opengl/wiki/Image_Load_Store#Atomic_operations), and output color from the fragment shader. This however would most likely not solve random accesses between neighbouring pixels.
 
 ---
+
+As the time of writing (2022-11-23, commit [ff435d0](https://github.com/Razakhel/RaZ/commit/ff435d073ab23818b0602a4301bf2fcb8afe0d56)), the following file give the result shown in this video:
+
+![RaZ - Falling sand GIF](https://imgur.com/28MPjWw.gif)
+
+Using this code, you can perform several actions:
+
+- Add "sand" pixels with the left mouse click;
+- Add "stone" pixels (which remain in place) with the right mouse click;
+- Add "dirt" pixels with the middle mouse click.
 
 ### main.cpp
 
