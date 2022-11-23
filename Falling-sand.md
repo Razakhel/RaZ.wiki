@@ -1,3 +1,5 @@
+![RaZ - Falling sand GIF](https://imgur.com/28MPjWw.gif)
+
 :warning: Since everything is computed within a single texture, the result may vary (and can be broken entirely) depending on your driver; to avoid this, two buffers should be used in turn. It would be possible to read from and write to an 32-bit integer image in the compute shader to make use of [atomic operations](https://www.khronos.org/opengl/wiki/Image_Load_Store#Atomic_operations), and output color from the fragment shader. This however would most likely not solve random accesses between neighbouring pixels.
 
 ---
