@@ -13,9 +13,7 @@ entity.addComponent<Raz::MeshRenderer>(std::move(meshRenderer));
 
 ---
 
-RaZ supports FBX importation, without materials yet (thus only positions, texcoords, normals & tangents are recovered).
-
-At the time of writing, the latest available version is the 2020.0.1: https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2020-0
+RaZ supports FBX importation using the FBX SDK. At the time of writing, the latest available version is the 2020.0.1: https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2020-0
 
 ### Windows
 
