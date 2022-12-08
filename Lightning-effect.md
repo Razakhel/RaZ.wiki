@@ -1,4 +1,4 @@
-As the time of writing (2022-11-15, commit [aa5d622](https://github.com/Razakhel/RaZ/commit/aa5d622daf1a44cec1b5664b25a4dd8f6a791618)), the following files give the result shown in this video:
+As the time of writing (2022-12-08, commit [b3646d3](https://github.com/Razakhel/RaZ/commit/b3646d32fdab3f9f32d7373636216539d39bec8f)), the following files give the result shown in this video:
 
 [![RaZ Playground - Lightning effect](https://img.youtube.com/vi/ToC0_7dRDOE/0.jpg)](https://www.youtube.com/watch?v=ToC0_7dRDOE)
 
@@ -51,13 +51,13 @@ int main() {
   Raz::Entity& camera = world.addEntityWithComponent<Raz::Transform>(Raz::Vec3f(0.f, 0.f, 5.f));
   camera.addComponent<Raz::Camera>(window.getWidth(), window.getHeight());
 
-  Raz::Texture1DPtr noiseTexture = Raz::Texture1D::create(textureSize, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT16);
+  const auto noiseTexture = Raz::Texture1D::create(textureSize, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT16);
   Raz::Renderer::bindImageTexture(0, noiseTexture->getIndex(), 0, false, 0, Raz::ImageAccess::WRITE, Raz::ImageInternalFormat::R16F);
 
   Raz::ComputeShaderProgram noise(Raz::ComputeShader("perlin_noise_1d.comp"));
-  noise.use();
-  noise.sendUniform("uniNoiseFactor", 0.015f);
-  noise.sendUniform("uniOctaveCount", 8);
+  noise.setAttribute(0.015f, "uniNoiseFactor");
+  noise.setAttribute(8, "uniOctaveCount");
+  noise.sendAttributes();
   noise.execute(textureSize);
 
   Raz::Entity& mesh = world.addEntityWithComponent<Raz::Transform>(Raz::Vec3f(0.2f, -1.f, 4.7f), Raz::Quaternionf(90_deg, Raz::Axis::Y), Raz::Vec3f(0.0053f));
@@ -77,13 +77,13 @@ int main() {
   // Lightning material //
   ////////////////////////
 
-  auto& lightningMat = lightning.addComponent<Raz::MeshRenderer>(lightningPoints, Raz::RenderMode::PATCH).getMaterials().front();
-  lightningMat.setAttribute(Raz::ColorPreset::Blue, Raz::MaterialAttribute::BaseColor);
+  auto& lightningProgram = lightning.addComponent<Raz::MeshRenderer>(lightningPoints, Raz::RenderMode::PATCH).getMaterials().front().getProgram();
+  lightningProgram.setAttribute(Raz::ColorPreset::Blue, Raz::MaterialAttribute::BaseColor);
   // We're giving a very high blue value, since the bloom's thresholding pass reduces it so much
-  lightningMat.setAttribute(Raz::Vec3f(0.1f, 0.1f, 50.f), Raz::MaterialAttribute::Emissive);
+  lightningProgram.setAttribute(Raz::Vec3f(0.1f, 0.1f, 50.f), Raz::MaterialAttribute::Emissive);
   Raz::Renderer::setPatchVertexCount(2); // To render points 2 by 2, creating lines
 
-  lightningMat.getProgram().setTessellationControlShader(Raz::TessellationControlShader::loadFromSource(R"(
+  lightningProgram.setTessellationControlShader(Raz::TessellationControlShader::loadFromSource(R"(
     layout(vertices = 2) out;
 
     struct MeshInfo {
@@ -111,7 +111,7 @@ int main() {
       }
     }
   )"));
-  lightningMat.getProgram().setTessellationEvaluationShader(Raz::TessellationEvaluationShader::loadFromSource(R"(
+  lightningProgram.setTessellationEvaluationShader(Raz::TessellationEvaluationShader::loadFromSource(R"(
     layout(isolines, fractional_odd_spacing, ccw) in;
 
     struct MeshInfo {
@@ -173,14 +173,14 @@ int main() {
       gl_Position = uniViewProjectionMat * vec4(vertPos, 1.0);
     }
   )"));
-  lightningMat.getProgram().link();
+  lightningProgram.link();
 
-  lightningMat.setTexture(noiseTexture, "uniNoiseMap");
+  lightningProgram.setTexture(noiseTexture, "uniNoiseMap");
 
   // Sending initial values
-  lightningMat.getProgram().use();
-  lightningMat.getProgram().sendUniform("uniHeight", 0.15f);
-  lightningMat.getProgram().sendUniform("uniSmoothness", 0.035f);
+  lightningProgram.setAttribute(0.15f, "uniHeight");
+  lightningProgram.setAttribute(0.035f, "uniSmoothness");
+  lightningProgram.sendAttributes();
 
   ////////////////////
   // Post processes //
@@ -196,7 +196,7 @@ int main() {
   geometryPass.setWriteDepthTexture(depthBuffer);
   geometryPass.addWriteColorTexture(colorBuffer, 0);
 
-  auto& bloom = render.getRenderGraph().addRenderProcess<Raz::BloomRenderProcess>(window.getWidth(), window.getHeight());
+  auto& bloom = render.getRenderGraph().addRenderProcess<Raz::BloomRenderProcess>();
   bloom.addParent(geometryPass);
   bloom.setInputColorBuffer(colorBuffer);
 
@@ -223,32 +223,32 @@ int main() {
 
   int lineCount = 1;
 
-  window.addKeyCallback(Raz::Keyboard::PAGEUP, [&lineCount, &lightningMat] (float) {
+  window.addKeyCallback(Raz::Keyboard::PAGEUP, [&lineCount, &lightningProgram] (float) {
     lineCount = std::min(64, lineCount + 1);
-    lightningMat.getProgram().use();
-    lightningMat.getProgram().sendUniform("uniLineCount", static_cast<float>(lineCount));
+    lightningProgram.setAttribute(static_cast<float>(lineCount), "uniLineCount");
+    lightningProgram.sendAttributes();
   }, Raz::Input::ONCE);
 
-  window.addKeyCallback(Raz::Keyboard::PAGEDOWN, [&lineCount, &lightningMat] (float) {
+  window.addKeyCallback(Raz::Keyboard::PAGEDOWN, [&lineCount, &lightningProgram] (float) {
     lineCount = std::max(1, lineCount - 1);
-    lightningMat.getProgram().use();
-    lightningMat.getProgram().sendUniform("uniLineCount", static_cast<float>(lineCount));
+    lightningProgram.setAttribute(static_cast<float>(lineCount), "uniLineCount");
+    lightningProgram.sendAttributes();
   }, Raz::Input::ONCE);
 
   bool isSlowedDown = false;
 
-  window.addKeyCallback(Raz::Keyboard::R, [&isSlowedDown, &lightningMat] (float) {
+  window.addKeyCallback(Raz::Keyboard::R, [&isSlowedDown, &lightningProgram] (float) {
     isSlowedDown = !isSlowedDown;
-    lightningMat.getProgram().use();
-    lightningMat.getProgram().sendUniform("uniSpeed", (isSlowedDown ? 0.055f : 1.f));
+    lightningProgram.setAttribute((isSlowedDown ? 0.055f : 1.f), "uniSpeed");
+    lightningProgram.sendAttributes();
   }, Raz::Input::ONCE);
 
   app.run([&] (float deltaTime) {
     static float time = 0.f;
     time += deltaTime;
 
-    lightningMat.getProgram().use();
-    lightningMat.getProgram().sendUniform("uniTime", time);
+    lightningProgram.setAttribute(time, "uniTime");
+    lightningProgram.sendAttributes();
 
     // Making the lights flicker
     static std::mt19937 gen(std::random_device{}());
