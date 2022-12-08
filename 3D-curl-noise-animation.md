@@ -1,4 +1,4 @@
-As the time of writing (2022-11-06, commit [fa6b4a6](https://github.com/Razakhel/RaZ/commit/fa6b4a6f3d1dcb1bfeb4b13907b984fa90f031e3)), the following files give the result shown in this video:
+As the time of writing (2022-12-08, commit [b3646d3](https://github.com/Razakhel/RaZ/commit/b3646d32fdab3f9f32d7373636216539d39bec8f)), the following files give the result shown in this video:
 
 [![RaZ Playground - 3D curl noise animation](https://img.youtube.com/vi/v2sskcFdpDs/0.jpg)](https://www.youtube.com/watch?v=v2sskcFdpDs)
 
@@ -40,13 +40,13 @@ int main() {
   window.addKeyCallback(Raz::Keyboard::ESCAPE, [&app] (float) noexcept { app.quit(); });
   window.setCloseCallback([&app] () noexcept { app.quit(); });
 
-  Raz::Texture3DPtr perlinTexture = Raz::Texture3D::create(textureSize, textureSize, textureDepth, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT);
+  const auto perlinTexture = Raz::Texture3D::create(textureSize, textureSize, textureDepth, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT16);
   Raz::Renderer::bindImageTexture(0, perlinTexture->getIndex(), 0, true, 0, Raz::ImageAccess::READ_WRITE, Raz::ImageInternalFormat::R16F);
 
-  Raz::Texture3DPtr curlTexture = Raz::Texture3D::create(textureSize, textureSize, textureDepth, Raz::TextureColorspace::RGBA, Raz::TextureDataType::FLOAT);
+  const auto curlTexture = Raz::Texture3D::create(textureSize, textureSize, textureDepth, Raz::TextureColorspace::RGBA, Raz::TextureDataType::FLOAT16);
   Raz::Renderer::bindImageTexture(1, curlTexture->getIndex(), 0, true, 0, Raz::ImageAccess::WRITE, Raz::ImageInternalFormat::RGBA16F);
 
-  Raz::Texture3DPtr particlesPos = Raz::Texture3D::create(textureSize, textureSize, textureDepth, Raz::TextureColorspace::RGBA, Raz::TextureDataType::FLOAT);
+  const auto particlesPos = Raz::Texture3D::create(textureSize, textureSize, textureDepth, Raz::TextureColorspace::RGBA, Raz::TextureDataType::FLOAT16);
   Raz::Renderer::bindImageTexture(2, particlesPos->getIndex(), 0, true, 0, Raz::ImageAccess::READ_WRITE, Raz::ImageInternalFormat::RGBA16F);
 
   Raz::ComputeShaderProgram perlinNoise(Raz::ComputeShader("perlin_noise_3d.comp"));
@@ -86,8 +86,8 @@ int main() {
   Raz::Entity& particles = world.addEntity();
   auto& particlesTrans   = particles.addComponent<Raz::Transform>();
 
-  Raz::Material& particlesMat = particles.addComponent<Raz::MeshRenderer>(mesh, Raz::RenderMode::POINT).getMaterials().front();
-  particlesMat.getProgram().setShaders(Raz::VertexShader::loadFromSource(R"(
+  Raz::RenderShaderProgram& particlesProgram = particles.addComponent<Raz::MeshRenderer>(mesh, Raz::RenderMode::POINT).getMaterials().front().getProgram();
+  particlesProgram.setShaders(Raz::VertexShader::loadFromSource(R"(
     layout(std140) uniform uboCameraInfo {
       mat4 uniViewMat;
       mat4 uniInvViewMat;
@@ -128,9 +128,9 @@ int main() {
     }
   )"sv));
 
-  particlesMat.clearAttributes();
-  particlesMat.clearTextures();
-  particlesMat.setTexture(particlesPos, "uniParticlesPos");
+  particlesProgram.clearAttributes();
+  particlesProgram.clearTextures();
+  particlesProgram.setTexture(particlesPos, "uniParticlesPos");
 
   app.run([&] (float deltaTime) {
     particlesTrans.rotate(10_deg * deltaTime, Raz::Vec3f(0.707106769f, 0.f, 0.707106769f));
