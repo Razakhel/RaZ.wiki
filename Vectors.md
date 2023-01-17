@@ -1,4 +1,4 @@
-RaZ's vectors have a templated type & a templated fixed size. There is currently no constraint on either the type or the size, so their behavior may depend on what you do with them (only integral types are technically handled).
+RaZ's vectors have a templated type & a templated fixed size. There is currently no constraint on either the type or the size, so their behavior may depend on what you do with them (technically, only arithmetic types (integers & floating-point) are expected).
 
 ```cpp
 Raz::Vector<float, 2> vec2f;
