@@ -16,10 +16,12 @@ Using this code, you can perform several actions:
 #include <RaZ/Data/ObjFormat.hpp>
 #include <RaZ/Math/Transform.hpp>
 #include <RaZ/Render/BloomRenderProcess.hpp>
+#include <RaZ/Render/BoxBlurRenderProcess.hpp>
 #include <RaZ/Render/Camera.hpp>
 #include <RaZ/Render/Light.hpp>
 #include <RaZ/Render/MeshRenderer.hpp>
 #include <RaZ/Render/RenderSystem.hpp>
+#include <RaZ/Render/SsrRenderProcess.hpp>
 
 #include <random>
 
@@ -186,19 +188,38 @@ int main() {
   // Post processes //
   ////////////////////
 
-  // As of now, the SSR is not available yet on the main branch. The following code will be updated later to use it
-
-  const auto depthBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::DEPTH);
-  const auto colorBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB, Raz::TextureDataType::FLOAT16);
+  const auto depthBuffer        = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::DEPTH);
+  const auto colorBuffer        = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB, Raz::TextureDataType::FLOAT16);
+  const auto blurredColorBuffer = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB, Raz::TextureDataType::FLOAT16);
+  const auto colorBuffer2       = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB, Raz::TextureDataType::FLOAT16);
+  const auto normalBuffer       = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGB);
+  const auto specularBuffer     = Raz::Texture2D::create(window.getWidth(), window.getHeight(), Raz::TextureColorspace::RGBA);
 
   Raz::RenderPass& geometryPass = render.getGeometryPass();
 
   geometryPass.setWriteDepthTexture(depthBuffer);
   geometryPass.addWriteColorTexture(colorBuffer, 0);
+  geometryPass.addWriteColorTexture(normalBuffer, 1);
+  geometryPass.addWriteColorTexture(specularBuffer, 2);
+
+  auto& blur = render.getRenderGraph().addRenderProcess<Raz::BoxBlurRenderProcess>();
+  blur.addParent(geometryPass);
+  blur.setInputBuffer(colorBuffer);
+  blur.setOutputBuffer(blurredColorBuffer);
+  blur.setStrength(8);
+
+  auto& ssr = render.getRenderGraph().addRenderProcess<Raz::SsrRenderProcess>();
+  ssr.addParent(blur);
+  ssr.setInputDepthBuffer(depthBuffer);
+  ssr.setInputColorBuffer(colorBuffer);
+  ssr.setInputBlurredColorBuffer(blurredColorBuffer);
+  ssr.setInputNormalBuffer(normalBuffer);
+  ssr.setInputSpecularBuffer(specularBuffer);
+  ssr.setOutputBuffer(colorBuffer2);
 
   auto& bloom = render.getRenderGraph().addRenderProcess<Raz::BloomRenderProcess>();
-  bloom.addParent(geometryPass);
-  bloom.setInputColorBuffer(colorBuffer);
+  bloom.addParent(ssr);
+  bloom.setInputColorBuffer(colorBuffer2);
 
   ////////////
   // Lights //
