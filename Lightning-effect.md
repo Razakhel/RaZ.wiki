@@ -1,3 +1,9 @@
+:warning: Due to legacy features (or rather non-features), the output of the PBR lighting is currently necessarily tone mapped; this means that no color can be above 1, thus the bloom, which uses a thresholding operation, will never have an effect on the lightning. To fix this, you must remove or comment out the tone mapping operation at the end of the `cook-torrance.frag` shader: `color = color / (color + vec3(1.0));`. This is obviously not the wanted behavior and will change in the near future; this message will then be removed accordingly.
+
+_To be precise, the bloom actually has a threshold of 0.75 to actually have an effect until this tone mapping gets removed. However, even very high blue emissive values on the lightning actually get ignored on thresholding. This does not happen (so much) without the tone mapping, hence this manual change required._
+
+---
+
 As the time of writing (2022-12-08, commit [656398d](https://github.com/Razakhel/RaZ/commit/656398d009d40abf7db40a4c04778821a2937095)), the following files give the result shown in this video:
 
 [![RaZ Playground - Lightning effect](https://img.youtube.com/vi/ToC0_7dRDOE/0.jpg)](https://www.youtube.com/watch?v=ToC0_7dRDOE)
