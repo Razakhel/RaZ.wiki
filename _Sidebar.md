@@ -47,7 +47,8 @@
       * [[Chromatic aberration|Chromatic-aberration]]
       * [[Convolution|Convolution]]
       * [[Gaussian blur|Gaussian-blur]]
-      * [[SSR|SSR]]
+      * [[SSAO (screen-space ambient occlusion)|SSAO]]
+      * [[SSR (screen-space reflections)|SSR]]
       * [[Vignette|Vignette]]
   * Misc
     * [[Logging|Logging]]
