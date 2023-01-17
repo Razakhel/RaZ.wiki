@@ -31,6 +31,7 @@
   * Math
     * [[Vectors|Vectors]]
     * [[Matrices|Matrices]]
+    * [[Quaternions|Quaternions]]
     * [[Transformations|Transformations]]
   * Physics
     * [[Rigid body|Rigid-body]]
