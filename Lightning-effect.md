@@ -4,7 +4,7 @@ _To be precise, the bloom actually has a threshold of 0.75 to actually have an e
 
 ---
 
-As the time of writing (2022-12-08, commit [656398d](https://github.com/Razakhel/RaZ/commit/656398d009d40abf7db40a4c04778821a2937095)), the following files give the result shown in this video:
+As the time of writing (2023-01-17, commit [656398d](https://github.com/Razakhel/RaZ/commit/656398d009d40abf7db40a4c04778821a2937095)), the following files give the result shown in this video:
 
 [![RaZ Playground - Lightning effect](https://img.youtube.com/vi/ToC0_7dRDOE/0.jpg)](https://www.youtube.com/watch?v=ToC0_7dRDOE)
 
