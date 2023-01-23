@@ -51,6 +51,9 @@
       * [[SSAO (screen-space ambient occlusion)|SSAO]]
       * [[SSR (screen-space reflections)|SSR]]
       * [[Vignette|Vignette]]
+  * [[Scripting|Scripting]]
+    * [[Lua|Lua]]
+    * [[Python|Python]]
   * Misc
     * [[Logging|Logging]]
     * [[Window|Window]]
