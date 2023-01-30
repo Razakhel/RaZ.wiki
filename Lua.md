@@ -4,6 +4,12 @@ There is nothing to do to use the engine with Lua: just build it or get the arti
 
 All functionalities are normally available using Lua. If some are not, please file an issue or create a pull request to add them! To see some examples, check the repo's [scripts](https://github.com/Razakhel/RaZ/tree/master/scripts).
 
+## Specificities
+
+Functionalities that differ from their C++ counterpart are listed below:
+- Object attributes that have both getters & setters, like `Transform::get/setPosition()`, are accessible on both read & write usages as properties in Lua as `transform.position`, instead of `transform:get/setPosition()` as it would normally have been. This may be useful when making heavy use of those, but can be unintuitive and thus might disappear in the future.
+- `Transform::get/setScale()` is accessible with `transform.scaling`, and not `scale`. This is due to a name conflict with the function `scale()`.
+
 ## Potential issues
 
 Due to certain mechanisms of Lua, which forces to drop some safety guarantees, care must be taken in order to use the engine properly.
