@@ -1,3 +1,7 @@
+A Lua wrapper is available to make use of the [Lua language](https://www.lua.org/about.html) as a scripting language for the engine. This wrapper uses [Sol2](https://github.com/ThePhD/sol2), a library allowing to bind C++ features in Lua (and conversely) extremely easily.
+
+All functionalities are normally available using Lua. If some are not, please file an issue or create a pull request to add them! To see some examples, check the repo's [scripts](https://github.com/Razakhel/RaZ/tree/master/scripts).
+
 ## Potential issues
 
 Due to certain mechanisms of Lua, which forces to drop some safety guarantees, care must be taken in order to use the engine properly.
