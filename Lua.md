@@ -1,0 +1,30 @@
+## Potential issues
+
+Due to certain mechanisms of Lua, which forces to drop some safety guarantees, care must be taken in order to use the engine properly.
+
+### Adding components, systems, render processes, ...
+
+As move semantics are not available in Lua, everything that should be (and is) moved on the C++ side, as are components, systems and other objects, are ***NOT*** moved in Lua. For example, to add a Mesh component, you would do:
+
+```cpp
+// In C++
+
+// Constructing in-place...
+entity.addComponent<Mesh>(...);
+// ... or moving a variable
+Raz::Mesh mesh(...);
+entity.addComponent<Mesh>(std::move(mesh)); // Moving it
+```
+
+```lua
+-- In Lua
+
+-- There is no in-place construction, an object must be given
+-- This example works fine, as the component is moved internally and is inaccessible after the call
+entity:addComponent(Mesh.new(...))
+-- When giving a variable however...
+local mesh = Mesh.new(...)
+entity:addComponent(mesh) // No move!
+```
+
+Due to this, all objects not given directly to the function must NOT be used anymore; adding a component to an entity, a system to a world, a render process to a render graph and so on (basically giving any non-copyable type), ALWAYS moves the given object. This is obviously the same that is done on the C++ side, but in a hidden way. There is currently nothing that can be done to make this error-prone behavior clearer. In the future, a kind of handle mechanism could be used in the Lua wrapper to track lifetimes specifically for this purpose.
