@@ -27,7 +27,7 @@ entity.addComponent<Mesh>(...);
 
 // ... or moving a variable
 Raz::Mesh mesh(...);
-entity.addComponent<Mesh>(std::move(mesh)); // Moving it
+entity.addComponent<Mesh>(std::move(mesh)); // Moving it explicitly
 ```
 
 ```lua
@@ -39,7 +39,7 @@ entity:addComponent(Mesh.new(...))
 
 -- When giving a variable however...
 local mesh = Mesh.new(...)
-entity:addComponent(mesh) -- No move!
+entity:addComponent(mesh) -- No explicit move, but the variable has been!
 ```
 
 Due to this, all objects not given directly to the function must NOT be used anymore; adding a component to an entity, a system to a world, a render process to a render graph and so on (basically giving any non-copyable type), ALWAYS moves the given object. This is obviously the same that is done on the C++ side, but in a hidden way. There is currently nothing that can be done to make this error-prone behavior clearer. In the future, a kind of handle mechanism could be used in the Lua wrapper to track lifetimes specifically for this purpose.
