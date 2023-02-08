@@ -7,10 +7,13 @@ All functionalities are normally available using Lua. If some are not, please fi
 ## Specificities
 
 Functionalities that differ from their C++ counterpart are listed below:
+- As Lua does not support templates, rvalues and explicit move, each System can be added in a World through its specific function, like `world:addRenderSystem(...)`, `world:addPhysicsSystem(...)`, etc. These are meant to be strictly equivalent to the `world.addSystem<YourSystem>(...)` you would do in C++, meaning they take the same arguments in both languages.
 - Object attributes that have both getters & setters, like `Transform::get/setPosition()`, are accessible on both read & write usages as properties in Lua as `transform.position`, instead of `transform:get/setPosition()` as it would normally have been. This may be useful when making heavy use of those, but can be unintuitive and thus might disappear in the future.
 - `Transform::get/setScale()` is accessible with `transform.scaling`, and not `scale`. This is due to avoid a name conflict with the function `scale()`.
 - The `ShaderProgram::setAttribute()` & `UniformBuffer::sendData()` overloads taking an int, an unsigned int or a float must be used respectively with `setIntAttribute()`/`setUintAttribute()`/`setFloatAttribute()` & `sendIntData()`/`sendUintData()`/`sendFloatData()`. Lua has no unsigned integers support, and although overloading int and float works fine, it would not be possible to have the unsigned int one; three different functions for each have thus been made. The mathematical vectors & matrices overloads are still usable with the generic `setAttribute()`/`sendData()` functions.
   - Specifically for `ShaderProgram::setAttribute()`, the `std::vector<int/unsigned int/float>` overloads are not available at all, at least for now, since I do not know if `std::vector` can be bound easily through Sol.
+
+<!--
 
 ## Potential issues
 
@@ -44,3 +47,5 @@ entity:addComponent(mesh) -- No explicit move, but the variable has been!
 ```
 
 Due to this, all objects not given directly to the function must NOT be used anymore; adding a component to an entity, a system to a world, a render process to a render graph and so on (basically giving any non-copyable type), ALWAYS moves the given object. This is obviously the same that is done on the C++ side, but in a hidden way. There is currently nothing that can be done to make this error-prone behavior clearer. In the future, a kind of handle mechanism could be used in the Lua wrapper to track lifetimes specifically for this purpose.
+
+-->
