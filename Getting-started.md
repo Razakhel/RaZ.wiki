@@ -71,7 +71,7 @@ Raz::Entity& light = world.addEntityWithComponent<Raz::Transform>();
 light.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Making a directional light
                                Raz::Vec3f(0.f, 0.f, 1.f),   // Which will illuminate in a direction (forward in our case)
                                1.f,                         // With a given energy (intensity)
-                               Raz::Vec3f(1.f));            // And a specific color (here white)
+                               Raz::ColorPreset::White);    // And a specific color (here white)
 ```
 
 Let's try running our application once more:
