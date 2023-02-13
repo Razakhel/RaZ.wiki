@@ -20,9 +20,13 @@ At the time of writing, it is tested with (and is assumed to be compatible with 
 
 ***Writing in progress.***
 
+### Building scripting with MinGW
+
+While building the scripting files using MinGW (tested with GCC 11.3 but may occur with previous or following versions), build and especially link times can go through the roof in the default (`-O0`) Debug mode (up to 13 minutes on my computer). If you need to use scripting in Debug, you are encouraged to set the `-Og` optimization level, which makes the full build time drop to about 3 minutes; just add `-DCMAKE_CXX_FLAGS=-Og` when calling CMake.
+
 ### Building tests with MinGW
 
-Linking time with Catch [may be a serious issue](https://github.com/catchorg/Catch2/issues/1205), as it can take several minutes to link the unit tests. This seems to happen only with the `-O0` flag (thus in Debug mode), and is apparently directly related to MinGW.
+Linking time with Catch [may be a serious issue](https://github.com/catchorg/Catch2/issues/1205), as it can take several minutes to link the unit tests. This seems to happen only with the `-O0` flag (thus in Debug mode by default), and is apparently directly related to MinGW.
 
 A seemingly functional workaround for this is to use the `lld` linker, which can be done by giving the `-fuse-ld=lld` option to MinGW. This can be done through CMake, by specifying the following command at generation: `-DCMAKE_CXX_FLAGS=-fuse-ld=lld`.
 
