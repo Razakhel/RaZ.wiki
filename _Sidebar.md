@@ -28,6 +28,7 @@
   * Audio
     * [[OpenAL|OpenAL]]
     * [[Audio system|Audio-system]]
+    * [[Sound effects|Sound-effects]]
   * Math
     * [[Vectors|Vectors]]
     * [[Matrices|Matrices]]
