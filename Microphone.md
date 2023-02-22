@@ -34,6 +34,21 @@ float duration = mic.recoverAvailableDuration();
 //   one second will be equal to 16000 samples, whether in mono/stereo or 8/16 bits
 ```
 
+In order to actually recover the captured data, you can do so with a simple function call:
+
+```cpp
+// The following function can take an optional duration argument, which represents the maximum duration
+//   (in seconds) to be recovered. It is an upper bound: if less samples are available than needed
+//   to last for the given duration, the returned data will be smaller than expected. This can be
+//   useful if a specific duration is needed
+// If no argument is specified (or if given a negative duration), all available samples will be recovered
+std::vector<uint8_t> data = mic.recoverData(1.f);
+
+// Optionally, a Sound object can be fetched, which will contain the captured samples
+// This function takes the same duration argument as above
+Sound sound = mic.recoverSound(1.f);
+```
+
 To stop recording, simply stop the microphone:
 
 ```cpp
