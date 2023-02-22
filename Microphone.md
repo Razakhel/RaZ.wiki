@@ -13,7 +13,7 @@ To capture audio, a Microphone object needs to be declared. It must take several
 Raz::Microphone mic(Raz::AudioFormat::MONO_U8, 16000, 1.f, {});
 ```
 
-ℹ️ It should be noted that a stereo mode can be used even with a mono-only capable microphone. You however probably should not do this, as it increases the amount of samples that are captured, this for no actual gain since the left & right samples will be duplicated. Use a stereo format only if your application actually requires it.
+ℹ️ It should be noted that a stereo mode can be used even with a mono-only capable microphone. You however probably should not do this, as it increases the amount of samples that are captured, for no actual gain since the left & right samples will be duplicated. Use a stereo format only if your application actually requires it.
 
 You can then start capturing audio:
 
@@ -21,13 +21,13 @@ You can then start capturing audio:
 mic.start();
 ```
 
-At any point, you can check how many samples have been captured and are able to be recovered:
+At any point, even during capture, you can check how many samples have been captured and are able to be recovered:
 
 ```cpp
 // The number of samples can be fetched
 int sampleCount = mic.recoverAvailableSampleCount();
 
-// Alternatively, the duration can be recovered
+// Alternatively, the available duration can be recovered
 float duration = mic.recoverAvailableDuration();
 
 // Note that a sample already takes the format into account. With a frequency of 16000,
@@ -49,7 +49,7 @@ std::vector<uint8_t> data = mic.recoverData(1.f);
 Sound sound = mic.recoverSound(1.f);
 ```
 
-To stop recording, simply stop the microphone:
+To stop recording, simply stop the capture:
 
 ```cpp
 mic.stop();
