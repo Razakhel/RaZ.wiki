@@ -15,15 +15,13 @@ Functionalities that differ from their C++ counterpart are listed below:
   - Specifically for `ShaderProgram::setAttribute()`, the `std::vector<int/unsigned int/float>` overloads are not available at all, at least for now, since I do not know if `std::vector` can be bound easily through Sol.
 - The Microphone's `recoverData()` overload taking a vector is not available, as although it would be possible to make it usable, it would not result in any gain concerning memory allocations. Use the overload returning the vector instead.
 
-<!--
-
 ## Potential issues
 
 Due to certain mechanisms of Lua, which forces to drop some safety guarantees, care must be taken in order to use the engine properly.
 
-### Adding components, systems, render processes, ...
+### Adding components
 
-As move semantics are not available in Lua, everything that should be (and is) moved on the C++ side, as are components, systems and other objects, are ***NOT*** moved in Lua. For example, to add a Mesh component, you would do:
+As move semantics are not available in Lua, everything that should be (and is) moved on the C++ side, as are most components, are ***NOT*** moved explicitly in Lua. For example, to add a Mesh component, you would do:
 
 ```cpp
 // In C++
@@ -48,6 +46,4 @@ local mesh = Mesh.new(...)
 entity:addComponent(mesh) -- No explicit move, but the variable has been!
 ```
 
-Due to this, all objects not given directly to the function must NOT be used anymore; adding a component to an entity, a system to a world, a render process to a render graph and so on (basically giving any non-copyable type), ALWAYS moves the given object. This is obviously the same that is done on the C++ side, but in a hidden way. There is currently nothing that can be done to make this error-prone behavior clearer. In the future, a kind of handle mechanism could be used in the Lua wrapper to track lifetimes specifically for this purpose.
-
--->
+Due to this, all objects not given directly to the function must NOT be used anymore; adding a component to an entity ALWAYS moves the given object, if applicable. This is obviously the same that is done on the C++ side, but in a hidden way. There is currently not much that can be done to make this error-prone behavior clearer. In the future, a kind of handle mechanism could be used in the Lua wrapper to track lifetimes specifically for this purpose.
