@@ -13,6 +13,7 @@ Functionalities that differ from their C++ counterpart are listed below:
 - `Transform::get/setScale()` is accessible with `transform.scaling`, not `scale`. This is to avoid a name conflict with the function `scale()`.
 - The `ShaderProgram::setAttribute()` & `UniformBuffer::sendData()` overloads taking an int, an unsigned int or a float must be used respectively with `setIntAttribute()`/`setUintAttribute()`/`setFloatAttribute()` & `sendIntData()`/`sendUintData()`/`sendFloatData()`. Lua has no unsigned integers support, and although overloading int and float works fine, it would not be possible to have the unsigned int one; three different functions for each have thus been made. The mathematical vectors & matrices overloads are still usable with the generic `setAttribute()`/`sendData()` functions.
   - Specifically for `ShaderProgram::setAttribute()`, the `std::vector<int/unsigned int/float>` overloads are not available at all, at least for now, since I do not know if `std::vector` can be bound easily through Sol.
+- The Microphone's `recoverData()` overload taking a vector is not available, as although it would be possible to make it usable, it would not result in any gain concerning memory allocations. Use the overload returning the vector instead.
 
 <!--
 
