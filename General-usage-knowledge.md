@@ -8,7 +8,7 @@ Feel free to reach out to me (preferably through [discussions](https://github.co
 
 Using CMake, some definitions are available everywhere in code.
 
-- `RAZ_PLATFORM_XXX`, where `XXX` can be `WINDOWS`, `LINUX`, `MAC`, `CYGWIN` or `EMSCRIPTEN`
+- `RAZ_PLATFORM_XXX`, where `XXX` can be `WINDOWS`, `LINUX`, `MAC`, `EMSCRIPTEN`, `CYGWIN` or `MSYS`
 - `RAZ_COMPILER_XXX`, where `XXX` can be `MSVC`, `GCC`, `CLANG` or `CLANG_CL`
 - `RAZ_CONFIG_XXX`, where `XXX` can be either `DEBUG` (CMake's Debug build type) or `RELEASE` (all other build types)
 
