@@ -37,7 +37,7 @@ int main() {
   Raz::Renderer::bindImageTexture(0, texture->getIndex(), 0, false, 0, Raz::ImageAccess::READ_WRITE, Raz::ImageInternalFormat::RGBA8);
 
   Raz::ComputeShaderProgram compute(Raz::ComputeShader::loadFromSource(R"(
-    layout(local_size_x = 1, local_size_y = 1, local_size_x = 1) in;
+    layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
     layout(rgba8, binding = 0) uniform image2D uniBuffer;
     uniform bool uniMouseLeftClick   = false;
