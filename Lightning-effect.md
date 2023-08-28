@@ -294,7 +294,7 @@ int main() {
 ### [perlin_noise_1d.comp](https://github.com/Razakhel/RaZ/blob/master/shaders/perlin_noise_1d.comp)
 
 ```glsl
-layout(local_size_x = 1, local_size_y = 1, local_size_x = 1) in;
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
 layout(r16f, binding = 0) uniform writeonly image1D uniNoiseMap;
 uniform float uniNoiseFactor = 0.01;
