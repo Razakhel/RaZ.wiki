@@ -58,7 +58,7 @@ int main() {
   curlNoise.execute(textureSize, textureSize, textureDepth);
 
   Raz::ComputeShaderProgram particlesUpdate(Raz::ComputeShader::loadFromSource(R"(
-    layout(local_size_x = 1, local_size_y = 1, local_size_x = 1) in;
+    layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
     layout(rgba16f, binding = 1) uniform readonly image3D uniCurlNoiseMap;
     layout(rgba16f, binding = 2) uniform image3D uniParticlesPos;
@@ -144,7 +144,7 @@ int main() {
 ### [perlin_noise_3d.comp](https://github.com/Razakhel/RaZ/blob/fa6b4a6f3d1dcb1bfeb4b13907b984fa90f031e3/shaders/perlin_noise_3d.comp)
 
 ```glsl
-layout(local_size_x = 1, local_size_y = 1, local_size_x = 1) in;
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
 layout(r16f, binding = 0) uniform writeonly image3D uniNoiseMap;
 uniform float uniNoiseFactor = 0.01;
@@ -283,7 +283,7 @@ void main() {
 ### curl_noise_3d.comp
 
 ```glsl
-layout(local_size_x = 1, local_size_y = 1, local_size_x = 1) in;
+layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
 layout(r16f, binding = 0) uniform readonly image3D uniInputNoiseMap;
 layout(rgba16f, binding = 1) uniform writeonly image3D uniOutputNoiseMap;
