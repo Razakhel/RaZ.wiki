@@ -1,8 +1,8 @@
 A Lua wrapper is available to make use of the [Lua language](https://www.lua.org/about.html) as a scripting language for the engine. This wrapper uses [Sol2](https://github.com/ThePhD/sol2), a library allowing to bind C++ features in Lua (and conversely) extremely easily.
 
-There is nothing to do to use the engine with Lua: just build it or get the artifacts, and you will be good to go. If you do not need the wrapper though, you can avoid compiling it by giving `-DRAZ_USE_SOL2=OFF` when generating the project with CMake.
+There is nothing to do to use the engine with Lua: just build it or get the artifacts, and you will be good to go. If you do not need the wrapper though, you can avoid compiling it by giving `-DRAZ_USE_LUA=OFF` when generating the project with CMake.
 
-All functionalities are normally available using Lua. If some are not, please file an issue or create a pull request to add them! To see some examples, check the repo's [scripts](https://github.com/Razakhel/RaZ/tree/master/scripts).
+All important functionalities are normally available using Lua. If some are not, please file an issue or create a pull request to add them! To see some examples, check the repo's [scripts](https://github.com/Razakhel/RaZ/tree/master/scripts).
 
 ## Specificities
 
