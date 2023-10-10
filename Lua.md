@@ -6,15 +6,30 @@ All important functionalities are normally available using Lua. If some are not,
 
 ## Specificities
 
-Functionalities that differ from their C++ counterpart are listed below:
+Functionalities that differ from their C++ counterpart are listed below.
+
+### General
+
 - As Lua does not support templates, rvalues and explicit move, each `System` can be added in a `World` through its specific function, like `world:addRenderSystem(...)`, `world:addPhysicsSystem(...)`, etc. These are meant to be strictly equivalent to the `world.addSystem<YourSystem>(...)` you would do in C++, meaning they take the same arguments in both languages. Likewise for adding `RenderProcess`es in a `RenderGraph`: use `renderGraph:addBloomRenderProcess(...)`, `renderGraph:addConvolutionRenderProcess(...)`, etc.
 - Unlike the above, components can be added using overloads of `Entity::addComponent()`: simply use `entity:addComponent(Transform.new(...))`, `entity:addComponent(Mesh.new(...))`, etc. Components being meant to be (almost exclusively) just data, they can technically be moved or copied around without issue.
 - Object attributes that have both getters & setters, like `Transform::get/setPosition()`, are accessible on both read & write usages as properties in Lua as `transform.position`, instead of `transform:get/setPosition()` as it would normally have been. This may be useful when making heavy use of those, but can be unintuitive and thus might disappear in the future.
+
+### Audio
+
+- The Microphone's `recoverData()` overload taking a vector is not available, as although it would be possible to make it usable, it would not result in any gain concerning memory allocations. Use the overload returning the vector instead.
+
+### Data
+
+- The templated functions `Image::recoverPixel()` and `Image::setPixel()` are bound to `recoverByte/FloatPixel()` for single channel images & `recoverVecNX()` for multi-channel images (`N` being `2`, `3` or `4`, and `X` being `b` or `f`; for example, `recoverVec2b()` for a 2 channels byte image, or `setVec4fPixel()` for a 4 channels float image).
+
+### Math
+
 - `Transform::get/setScale()` is accessible with `transform.scaling`, not `scale`. This is to avoid a name conflict with the function `scale()`.
+
+### Rendering
+
 - The `ShaderProgram::setAttribute()` & `UniformBuffer::sendData()` overloads taking an int, an unsigned int or a float must be used respectively with `setIntAttribute()`/`setUintAttribute()`/`setFloatAttribute()` & `sendIntData()`/`sendUintData()`/`sendFloatData()`. Lua has no unsigned integers support, and although overloading int and float works fine, it would not be possible to have the unsigned int one; three different functions for each have thus been made. The mathematical vectors & matrices overloads are still usable with the generic `setAttribute()`/`sendData()` functions.
   - Specifically for `ShaderProgram::setAttribute()`, the `std::vector<int/unsigned int/float>` overloads are not available at all, at least for now, since I do not know if `std::vector` can be bound easily through Sol.
-- The templated functions `Image::recoverPixel()` and `Image::setPixel()` are bound to `recoverByte/FloatPixel()` for single channel images & `recoverVecNX()` for multi-channel images (`N` being `2`, `3` or `4`, and `X` being `b` or `f`; for example, `recoverVec2b()` for a 2 channels byte image, or `setVec4fPixel()` for a 4 channels float image).
-- The Microphone's `recoverData()` overload taking a vector is not available, as although it would be possible to make it usable, it would not result in any gain concerning memory allocations. Use the overload returning the vector instead.
 
 ## Potential issues
 
