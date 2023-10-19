@@ -25,7 +25,7 @@ Functionalities that differ from their C++ counterpart are listed below.
 ### Math
 
 - `Transform::get/setScale()` is accessible with `transform.scaling`, not `scale`. This is to avoid a name conflict with the function `scale()`.
-- `Vector::lerp()` is templated to allow calculations being done in the given type, avoid truncation if needed. To that end, `lerp<float>()` is available in Lua as `lerpf()`.
+- `Vector::lerp()` is templated on the C++ side to allow calculations being done in the given type, avoiding truncation if needed. To that end, `lerp<float>()` is available in Lua as `lerpf()`.
 
 ### Rendering
 
