@@ -20,7 +20,7 @@ Functionalities that differ from their C++ counterpart are listed below.
 
 ### Data
 
-- The templated functions `Image::recoverPixel()` and `Image::setPixel()` are bound to `recoverByte/FloatPixel()` for single channel images & `recoverVecNX()` for multi-channel images (`N` being `2`, `3` or `4`, and `X` being `b` or `f`; for example, `recoverVec2b()` for a 2 channels byte image, or `setVec4fPixel()` for a 4 channels float image).
+- The templated functions `Image::recoverPixel()` and `Image::setPixel()` are bound to `recoverByte/FloatPixel()`/`setByte/FloatPixel()` for single channel images & `recoverVecNX()`/`setVecNX()` for multi-channel images (`N` being `2`, `3` or `4`, and `X` being `b` or `f`; for example, `recoverVec2b()` for a 2 channels byte image, or `setVec4fPixel()` for a 4 channels float image).
 
 ### Math
 
