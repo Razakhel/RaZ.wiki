@@ -7,7 +7,7 @@ Using [stb_image](https://github.com/nothings/stb), RaZ supports the following i
 - [GIF](https://en.wikipedia.org/wiki/GIF)
 - [PPM/PGM](https://en.wikipedia.org/wiki/Netpbm#File_formats)
 - [PSD](https://en.wikipedia.org/wiki/Adobe_Photoshop#File_format)
-- PIC
+- Softimage PIC
 
 These formats can currently only be imported, and can be through `Raz::ImageFormat::load()` given a file path, or `Raz::ImageFormat::loadFromData()` given a byte array.
 
