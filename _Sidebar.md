@@ -19,6 +19,7 @@
   * [[Coming from Unity|Coming-from-Unity]]
 * File formats
   * Mesh
+    * [[glTF/GLB|glTF-file-format]]
     * [[OBJ|OBJ-file-format]]
     * [[OFF|OFF-file-format]]
     * [[FBX|FBX-file-format]]
