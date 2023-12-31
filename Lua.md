@@ -4,6 +4,52 @@ There is nothing to do to use the engine with Lua: just build it or get the arti
 
 All important functionalities are normally available using Lua. If some are not, please file an issue or create a pull request to add them! To see some examples, check the repo's [scripts](https://github.com/Razakhel/RaZ/tree/master/scripts).
 
+## Lua application
+
+The engine can be used entirely with Lua; see the [script demo](https://github.com/Razakhel/RaZ/blob/master/examples/scriptDemo.cpp) and the [related script](https://github.com/Razakhel/RaZ/blob/master/scripts/demo.lua) to get you started. You can run the demo giving it any Lua script; simply drag & drop a `.lua` file onto the executable, or run it with `./scriptDemo path/to/script.lua`.
+
+## Lua script component
+
+Any entity can also have a script component, which needs a specific format to be valid:
+
+```lua
+-- Constants and/or global variables can be defined here
+
+function setup()
+    -- Code here will be executed once whenever the script is (re)loaded; this function is entirely optional
+    -- You can use the special 'this' variable, which represents the entity containing the script
+    -- For example: this:getTransform().position = Vec3f.new(0, 0, 0)
+end
+
+function update(timeInfo)
+    -- Code here will be executed every frame; this function is required to exist
+    -- The 'timeInfo' parameter contains the same fields that are given to each system & world (deltaTime, globalTime, ...)
+    -- For example: this:getTransform():translate(0, math.sin(timeInfo.globalTime) * timeInfo.deltaTime, 0)
+end
+```
+
+To add a script to an entity, simply do
+```cpp
+Raz::LuaScript& luaScript = entity.addComponent<Raz::LuaScript>(/* Lua code */);
+```
+
+You can also reload the script by using `luaScript.loadCode(...)` given some code, or `luaScript.loadCodeFromFile(...)` given a file path.
+
+Finally, you can register any other entity besides the default `this` to be used from within the script:
+```cpp
+Raz::Entity& mesh = ...;
+// The given string will be the name the entity is available from within the script
+luaScript.registerEntity(mesh, "myMesh");
+```
+```lua
+-- No setup() function is needed in our case
+
+function update(timeInfo)
+    -- Always stay one unit above the 'myMesh' entity
+    this:getTransform().position = myMesh:getTransform().position + Vec3f.new(0, 1, 0)
+end
+```
+
 ## Specificities
 
 Functionalities that differ from their C++ counterpart are listed below.
