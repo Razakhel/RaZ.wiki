@@ -52,9 +52,9 @@ Building RaZ requires a C++17-capable compiler (GCC 7+ or Clang 4/5+).
 
 ### Installation
 
-Installing RaZ on Linux can be made from the RaZ build directory by executing either the command `make install` or `cmake --build . --target install`.
+Installing RaZ on Linux can be made from the RaZ build directory by executing either the command `cmake --build . --target install`.
 
-By default, the install location is `/usr/local`, which is a standard place for user builds. This needs superuser rights (`sudo make install` or `sudo cmake --build . --target install`). If you don't have those, feel free to change the install location by modifying the CMAKE_INSTALL_PREFIX variable.
+By default, the install location is `/usr/local`, which is a standard place for user builds. This needs superuser rights (`sudo cmake --build . --target install`). If you don't have those, feel free to change the install location by modifying the CMAKE_INSTALL_PREFIX variable.
 
 If for some reason you want to manually install RaZ without using the command above, you can execute the following ones from the RaZ root directory:
 
