@@ -23,7 +23,6 @@
     * [[OBJ|OBJ-file-format]]
     * [[OFF|OFF-file-format]]
     * [[FBX|FBX-file-format]]
-    * [[glTF|glTF-file-format]]
   * [[Images|Images-formats]]
 * Modules
   * Audio
