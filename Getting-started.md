@@ -33,7 +33,7 @@ Raz::Window& window = render.getWindow(); // A render system possesses the windo
 ```
 
 Now, we need to add an _entity_. An entity is merely an aggregate of _components_, which will define the entities' behavior.
-Every system has a predefined set of components that it accepts. In our case, as the time of writing, the render system accepts components of type MeshRenderer, Light & Camera. Let's then add a Camera:
+Every system has a predefined set of components that it accepts. In our case, at the time of writing, the render system accepts components of type MeshRenderer, Light & Camera. Let's then add a Camera:
 ```cpp
 Raz::Entity& camera = world.addEntity();
 
