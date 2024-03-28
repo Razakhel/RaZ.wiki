@@ -61,5 +61,6 @@
     * [[Window|Window]]
     * [[Overlay|Overlay]]
     * [[Threading|Threading]]
+    * [[Profiling with Tracy|Profiling-with-Tracy]]
 * Debug
   * [[Use RaZ's pretty printers|Use-RaZ's-pretty-printers]]
