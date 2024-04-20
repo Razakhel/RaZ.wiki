@@ -15,8 +15,8 @@ Raz::ComputeShaderProgram computeProgram(Raz::ComputeShader::loadFromSource(R"(
     
     vec3 inputValue = imageLoad(uniInput, pixelCoords.xy).rgb;
 
-    // Even though we have a single-channel output texture, it presumably doesn't hurt to set the first 3 (RGB) ones,
-    //  as they should be discarded since we *need* to give it 4 anyway (https://docs.gl/sl4/imageStore)
+    // Even though we have a single-channel output texture, it presumably doesn't hurt to set the first 3 (RGB)
+    //  ones, as they should be discarded since we *need* to give it 4 anyway (https://docs.gl/sl4/imageStore)
     // Incidentally, it allows to have a grayscale color when setting an RGB texture without any change
     //  here. Most likely not useful, but could help spotting an incorrect setup?
     imageStore(uniOutput, pixelCoords, vec4(vec3(dot(inputValue, inputValue)), 1.0));
