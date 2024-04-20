@@ -44,6 +44,7 @@
     * [[Renderer|Renderer]]
     * [[Render graph|Render-graph]]
     * [[Shaders|Shaders]]
+    * [[Compute shaders|Compute-shaders]]
     * [[Render processes|Render-processes]]
       * [[Bloom|Bloom]]
       * [[Box blur|Box-blur]]
