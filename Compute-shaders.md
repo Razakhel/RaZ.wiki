@@ -9,7 +9,8 @@ Raz::ComputeShaderProgram computeProgram(Raz::ComputeShader::loadFromSource(R"(
 
   void main() {
     // As we run the shader with 32x32x32 invocations (see below), each of the 3 components will be between [0; 31] and
-    //  will represent the integer coordinates within our textures (https://www.khronos.org/opengl/wiki/Compute_Shader#Inputs)
+    //  will represent the integer coordinates within our textures
+    // See https://www.khronos.org/opengl/wiki/Compute_Shader#Inputs
     ivec3 pixelCoords = ivec3(gl_GlobalInvocationID.xyz);
     
     vec3 inputValue = imageLoad(uniInput, pixelCoords.xy).rgb;
@@ -36,7 +37,8 @@ computeProgram.execute(32, 32, 32);
 Textures can be used in compute shaders only as image textures. The textures themselves are declared as usual, but added differently to the shader program:
 
 ```cpp
-// "Simple" RGB layouts do not exist; if you need 3 channels, use an RGBA colorspace. Double-check that it's the case in the shader too
+// "Simple" RGB layouts do not exist; if you need 3 channels, use an RGBA colorspace. Double-check that
+//  it's the case in the shader too
 // The R11G11B10 layout should be supported later
 const auto inputTexture  = Raz::Texture2D::create(32, 32, Raz::TextureColorspace::RGBA, Raz::TextureDataType::BYTE);
 const auto outputTexture = Raz::Texture3D::create(32, 32, 32, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT16);
