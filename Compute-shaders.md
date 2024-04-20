@@ -8,8 +8,8 @@ Raz::ComputeShaderProgram computeProgram(Raz::ComputeShader::loadFromSource(R"(
   layout(r16f, binding = 0) uniform writeonly restrict image3D uniOutput;
 
   void main() {
-    // As we run the shader with 32x32x32 invocations (see below), each of the 3 components will be between [0; 31] and
-    //  will represent the integer coordinates within our textures
+    // As we run the shader with 32x32x32 invocations (see below), each of the 3 components will be between [0; 31]
+    //  and will represent the integer coordinates within our textures
     // See https://www.khronos.org/opengl/wiki/Compute_Shader#Inputs
     ivec3 pixelCoords = ivec3(gl_GlobalInvocationID.xyz);
     
@@ -27,8 +27,8 @@ Raz::ComputeShaderProgram computeProgram(Raz::ComputeShader::loadFromSource(R"(
 
 // Executing the compute shader requires from 1 to 3 arguments, which will be the number of work groups
 //  on each dimension (https://docs.gl/gl4/glDispatchCompute)
-// Note that at the time of writing, this sets a memory barrier for *all* types (https://docs.gl/gl4/glMemoryBarrier);
-//  this may be more fine-grained later
+// Note that at the time of writing, this sets a memory barrier for *all* types
+//  (https://docs.gl/gl4/glMemoryBarrier); this may be more fine-grained later
 computeProgram.execute(32, 32, 32);
 ```
 
@@ -40,10 +40,15 @@ Textures can be used in compute shaders only as image textures. The textures the
 // "Simple" RGB layouts do not exist; if you need 3 channels, use an RGBA colorspace. Double-check that
 //  it's the case in the shader too
 // The R11G11B10 layout should be supported later
-const auto inputTexture  = Raz::Texture2D::create(32, 32, Raz::TextureColorspace::RGBA, Raz::TextureDataType::BYTE);
-const auto outputTexture = Raz::Texture3D::create(32, 32, 32, Raz::TextureColorspace::GRAY, Raz::TextureDataType::FLOAT16);
+const auto inputTexture  = Raz::Texture2D::create(32, 32,
+                                                  Raz::TextureColorspace::RGBA,
+                                                  Raz::TextureDataType::BYTE);
+const auto outputTexture = Raz::Texture3D::create(32, 32, 32,
+                                                  Raz::TextureColorspace::GRAY,
+                                                  Raz::TextureDataType::FLOAT16);
 
-// Texture images can be set as either read only, write only, or both. This must match the potential specification in the shader
+// Texture images can be set as either read only, write only, or both
+// This must match the potential specification in the shader
 computeProgram.setImageTexture(inputTexture, "uniInput", Raz::ImageTextureUsage::READ);
 computeProgram.setImageTexture(outputTexture, "uniOutput", Raz::ImageTextureUsage::WRITE);
 computeProgram.initImageTextures();
