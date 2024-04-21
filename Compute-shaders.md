@@ -21,7 +21,7 @@ Raz::ComputeShaderProgram computeProgram(Raz::ComputeShader::loadFromSource(R"(
     //  here. Most likely not useful, but could help spotting an incorrect setup?
     imageStore(uniOutput, pixelCoords, vec4(vec3(dot(inputValue, inputValue)), 1.0));
   }
-)");
+)"));
 
 // Setup necessary stuff (attributes, textures (see relevant section below), ...)
 
