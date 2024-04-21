@@ -8,8 +8,8 @@ Raz::ComputeShaderProgram computeProgram(Raz::ComputeShader::loadFromSource(R"(
   layout(r16f, binding = 0) uniform writeonly restrict image3D uniOutput;
 
   void main() {
-    // As we run the shader with 32x32x32 invocations (see below), each of the 3 components will be between [0; 31]
-    //  and will represent the integer coordinates within our textures
+    // As we run the shader with 32x32x32 invocations (see below), each of the gl_GlobalInvocationID's
+    //  3 components will be between [0; 31] and will represent the integer coordinates within our textures
     // See https://www.khronos.org/opengl/wiki/Compute_Shader#Inputs
     ivec3 pixelCoords = ivec3(gl_GlobalInvocationID.xyz);
     
