@@ -11,7 +11,7 @@ entity.addComponent<Raz::Mesh>(std::move(mesh));
 entity.addComponent<Raz::MeshRenderer>(std::move(meshRenderer));
 ```
 
----
+## FBX SDK
 
 RaZ supports FBX importation using the FBX SDK. At the time of writing, the latest available version is the 2020.0.1: https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2020-0
 
