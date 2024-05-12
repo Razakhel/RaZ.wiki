@@ -1,6 +1,6 @@
 RaZ is built with the help of CMake. To generate the project, you must [download and install CMake](https://cmake.org/download/) (scroll down to get the latest stable release). If you are on Linux, you had better install it from your package manager.
 
-RaZ can be theoretically compiled with any C++17 compiler. There may be some inconsistencies between compilers, or even between compiler versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
+RaZ can theoretically be compiled with any C++17 compiler. There may be some inconsistencies between compilers, or even between compiler versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
 
 At the time of writing, it is tested with (and is assumed to be compatible with any later version of) the following:
 - Windows:
@@ -17,6 +17,8 @@ At the time of writing, it is tested with (and is assumed to be compatible with 
   - EmSDK/emcc 1.39.13
 
 ## Building on Windows
+
+Building RaZ requires a C++17-capable compiler (MSVC 19.10 (Visual Studio 2017 15.0), Clang 4/5+, ...). Note that some features used may be supported only by more recent compilers; if RaZ cannot be built due to such a case, please attempt to update your compiler.
 
 ***Writing in progress.***
 
@@ -46,7 +48,7 @@ By default, the install location is `C:\RaZ`. Feel free to move the installed fi
 
 ## Building on Linux
 
-Building RaZ requires a C++17-capable compiler (GCC 7+ or Clang 4/5+).
+Building RaZ requires a C++17-capable compiler (GCC 7+ or Clang 4/5+). Note that some features used may be supported only by more recent compilers; if RaZ cannot be built due to such a case, please attempt to update your compiler.
 
 ***Writing in progress.***
 
