@@ -29,9 +29,9 @@ RaZ can be built with several options, depending on the features you need. Any o
 - `RAZ_USE_LUA`: enable Lua scripting; **ON** by default.
 - `RAZ_USE_FBX`: enable FBX file format support; automatically enabled if the [FBX SDK](https://github.com/Razakhel/RaZ/wiki/FBX-file-format) is found. Only available under Windows with MSVC or under Linux with GCC.
 - `RAZ_USE_PROFILING`: enable profiling with [Tracy](https://github.com/wolfpld/tracy); **OFF** by default.
-- `RAZ_FORCE_DEBUG_LOG`: force debug logging to be printed even in non-Debug configurations; **OFF** by default.
 - `RAZ_BUILD_EXAMPLES`: declare a target to build & run the [examples](https://github.com/Razakhel/RaZ/tree/master/examples); **ON** by default.
 - `RAZ_BUILD_TESTS`: declare a target to build & run the [unit tests](https://github.com/Razakhel/RaZ/tree/master/tests); **ON** by default.
+- `RAZ_FORCE_DEBUG_LOG`: force debug logging to be printed even in non-Debug configurations; **OFF** by default.
 - `RAZ_ENABLE_COVERAGE`: allow coverage to be determined when running tests; **OFF** by default. Only available under Linux with GCC in the Debug configuration.
 - `RAZ_GEN_DOC`: declare a target to generate the documentation; automatically enabled if [Doxygen](https://www.doxygen.nl/) is found.
 - `SKIP_RENDERER_ERRORS`: remove custom error output from the renderer; **OFF** by default.
