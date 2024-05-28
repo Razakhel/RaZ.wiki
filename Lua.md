@@ -77,6 +77,8 @@ Functionalities that differ from their C++ counterpart are listed below.
 
 - The `ShaderProgram::setAttribute()` & `UniformBuffer::sendData()` overloads taking an int, an unsigned int or a float must be used respectively with `setIntAttribute()`/`setUintAttribute()`/`setFloatAttribute()` & `sendIntData()`/`sendUintData()`/`sendFloatData()`. Lua has no unsigned integers support, and although overloading int and float works fine, it would not be possible to have the unsigned int one; three different functions for each have thus been made. The mathematical vectors & matrices overloads are still usable with the generic `setAttribute()`/`sendData()` functions.
   - Specifically for `ShaderProgram::setAttribute()`, the `std::vector<int/unsigned int/float>` overloads are not available at all, at least for now, since I do not know if `std::vector` can be bound easily through Sol.
+- The `Texture3D` constructors taking image slices are not available; use the `load()` member function afterward instead.
+  - `Texture3D::create()` does however work with those.
 
 ## Potential issues
 
