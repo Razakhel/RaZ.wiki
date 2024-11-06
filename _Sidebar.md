@@ -57,6 +57,7 @@
   * [[Scripting|Scripting]]
     * [[Lua|Lua]]
     * [[Python|Python]]
+  * [[XR|XR]]
   * Misc
     * [[Logging|Logging]]
     * [[Window|Window]]
