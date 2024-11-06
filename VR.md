@@ -11,11 +11,11 @@ Raz::World& world = app.addWorld();
 // Creating the XR system *will* fail if no XR runtime or device is found. Make sure both are available
 Raz::XrSystem& xrSystem = world.addSystem<Raz::XrSystem>("Your application's name");
 
-// You can give whichever dimensions you want for the window. Do note though that you *should* use the same aspect
-//  ratio as the XR device's views to have an undistorted image. Currently, the view that will be displayed in the
-//  window is the latest rendered one, which should be the right eye's
-// You should also keep the window non-resizable, as at the time of writing resizing it will also resize the rendering
-//  viewport, breaking the VR visualization
+// You can give whichever dimensions you want for the window. Do note though that you *should* use the
+//  same aspect ratio as the XR device's views to have an undistorted image. Currently, the view that
+//  will be displayed in the window is the latest rendered one, which should be the right eye's
+// You should also keep the window non-resizable, as at the time of writing resizing it will also resize
+//  the rendering viewport, breaking the VR visualization
 Raz::RenderSystem& renderSystem = world.addSystem<Raz::RenderSystem>(xr.getOptimalViewWidth() / 3,
                                                                      xr.getOptimalViewHeight() / 3,
                                                                      "Your window's title",
