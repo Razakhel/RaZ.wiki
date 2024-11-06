@@ -27,7 +27,7 @@ renderSystem.enableXr(xrSystem);
 // The rest of the application is the same as usual
 ```
 
-Note that although the camera isn't used for rendering per se (as all view information are given by the XR device), its transform still is. It can be very useful to, for example, move around the scene without actually putting the headset on, and still visualize what is rendered from the window.
+Note that although adding a camera is optional, as it isn't used for rendering per se (all view information is given by the XR device), its transform still is. It can be very useful to, for example, move around the scene without actually putting the headset on, and still visualize what is rendered from the window.
 
 For more information, see the [XR demo](https://github.com/Razakhel/RaZ/blob/master/examples/xrDemo.cpp). It has been tested with a Meta Quest 2 and using SteamVR as the runtime.
 
