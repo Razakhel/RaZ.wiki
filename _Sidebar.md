@@ -58,6 +58,7 @@
     * [[Lua|Lua]]
     * [[Python|Python]]
   * [[XR|XR]]
+    * [[Virtual reality (VR)|VR]]
   * Misc
     * [[Logging|Logging]]
     * [[Window|Window]]
