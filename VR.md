@@ -1,4 +1,6 @@
-An application made with RaZ can easily be used in VR mode. All you have to do is add a `Raz::XrSystem` in your world, then enable XR in the render system:
+An application made with RaZ can easily be used in VR mode. All you have to do is add a `Raz::XrSystem` in your world, then enable XR in the render system.
+
+#### C++
 
 ```cpp
 #include <RaZ/XR/XrSystem.hpp>
@@ -26,6 +28,28 @@ renderSystem.enableXr(xrSystem);
 
 // The rest of the application is the same as usual
 ```
+
+#### Lua
+
+```lua
+local app = Application.new()
+local world = app:addWorld(3)
+
+local xrSystem = world:addXrSystem("Your application's name")
+
+-- Using // to do an integer division (a single slash yields a float, which makes the call fail)
+-- Another possibility is to explicitly do math.floor(xr:getOptimalViewWidth() / 3)
+local renderSystem = world:addRenderSystem(xr:getOptimalViewWidth() // 3,
+                                           xr:getOptimalViewHeight() // 3,
+                                           "Your window's title",
+                                           WindowSetting.NON_RESIZABLE)
+
+renderSystem:enableXr(xrSystem)
+
+-- The rest of the application is the same as usual
+```
+
+---
 
 Note that although adding a camera is optional, as it isn't used for rendering per se (all view information is given by the XR device), its transform still is. It can be very useful to, for example, move around the scene without actually putting the headset on, and still visualize what is rendered from the window.
 
