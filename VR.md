@@ -55,4 +55,6 @@ Note that although adding a camera is optional, as it isn't used for rendering p
 
 For more information, see the [XR demo](https://github.com/Razakhel/RaZ/blob/master/examples/xrDemo.cpp). It has been tested with a Meta Quest 2 and using SteamVR as the runtime.
 
+⚠️ The system currently lacks robustness, and may not be able to function properly after a view centering or boundaries change without restarting the application. This will of course be improved.
+
 ⚠️ At the time of writing, only rendering is supported. Various interactions (hand movements, controllers, etc) are not available yet, but will be later.
