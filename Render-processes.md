@@ -26,11 +26,14 @@ boxBlur.setOutputBuffer(outputBuffer);
 
 Note that some render processes can take multiple read and/or write buffers, and so can have different names for these functions.
 
-Finally, just as with regular render passes, parenting needs to be set up properly. The member functions `addParent()` and `addChild()` are available; each can take either another render process or a simple render pass:
+Finally, just as with regular render passes, parenting needs to be set up properly. The member functions `addParent()` and `addChild()` are available to do just that; each can take either another render process or a simple render pass:
 
 ```cpp
-boxBlur.addParent(renderGraph.getGeometryPass());
-boxBlur.addChild(anotherRenderProcess);
+Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
+boxBlur.addParent(geometryPass);
+
+SomeRenderProcess& otherProcess = renderGraph.addRenderProcess<SomeRenderProcess>();
+boxBlur.addChild(otherProcess);
 ```
 
 Each process can have any function they see fit. For instance, the box blur has a `setStrength()` function, allowing to make the blur's strength vary at any time.
