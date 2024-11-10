@@ -1,4 +1,4 @@
-In RaZ's terms, a render process is a predefined set of render passes, from 1 to any number, executing a specific shader that operates on read buffers and can write to others. This allows for a very customizable rendering pipeline, while not inducing the more tedious setup of usual render passes.
+In RaZ's terms, a render process is a predefined set of render passes, from 1 to any number, executing specific shaders that operate on read buffers and can write to others. This allows for a very customizable rendering pipeline, while not inducing the more tedious setup of usual render passes.
 
 To run a render process, it needs to be added to the render graph, e.g. for a box blur process:
 
