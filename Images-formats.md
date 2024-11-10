@@ -14,5 +14,4 @@ These formats can currently only be imported, and can be through `Raz::ImageForm
 ---
 
 Custom loaders were added prior to stb_image's integration and remain available for now:
-- [PNG](https://en.wikipedia.org/wiki/Portable_Network_Graphics) import/export (using [libpng](http://www.libpng.org/pub/png/libpng.html)), usable through `Raz::PngFormat::load()`/`save()`
 - [TGA](https://en.wikipedia.org/wiki/Truevision_TGA) import, usable through `Raz::TgaFormat::load()`
