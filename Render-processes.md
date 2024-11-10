@@ -1,0 +1,44 @@
+In RaZ's terms, a render process is a predefined set of render passes, from 1 to any number, executing a specific shader that operates on read buffers and can write to others. This allows for a very customizable rendering pipeline, while not inducing the more tedious setup of usual render passes.
+
+To run a render process, it needs to be added to the render graph, e.g. for a box blur process:
+
+```cpp
+#include <RaZ/Render/BoxBlurRenderProcess.hpp>
+
+...
+
+Raz::RenderSystem& renderSystem = world.addSystem<Raz::RenderSystem>(...);
+Raz::RenderGraph& renderGraph   = renderSystem.getRenderGraph();
+
+Raz::BoxBlurRenderProcess& boxBlur = renderGraph.addRenderProcess<Raz::BoxBlurRenderProcess>();
+```
+
+Next, buffers must be added to read and potentially write to:
+
+```cpp
+auto inputBuffer = Raz::Texture2D::create(...);
+boxBlur.setInputBuffer(inputBuffer);
+
+// You can also set an output buffer if you need it to be used by another pass
+auto outputBuffer = Raz::Texture2D::create(...);
+boxBlur.setOutputBuffer(outputBuffer);
+```
+
+Note that some render processes can take multiple read and/or write buffers, and so can have different names for these functions.
+
+Finally, just as with regular render passes, parenting needs to be set up properly. The member functions `addParent()` and `addChild()` are available; each can take either another render process or a simple render pass:
+
+```cpp
+boxBlur.addParent(renderGraph.getGeometryPass());
+boxBlur.addChild(anotherRenderProcess);
+```
+
+Each process can have any function they see fit. For instance, the box blur has a `setStrength()` function, allowing to make the blur's strength vary at any time.
+
+Processes can also be enabled or disabled with their respective `enable()` & `disable()` functions (or equivalenty `setState(true)` and `setState(false)`).
+
+⚠️ This may not do well due to the inner rigidity of the render graph. Specifically, as the process' write buffers are never written to, they end up empty and are given as-is to subsequent passes, which can obviously lead to issues. No pass or process currently ever does a simple passthrough; should you change any process' state, you remain the sole responsible for your rendering to be done properly.
+
+---
+
+Several render processes are available, but anyone can do their own. It just need to inherits from the base class `Raz::RenderProcess`, available from `RaZ/Render/RenderProcess.hpp`, and reimplement the necessary functions properly. For simplicity, there also exists `Raz::MonoPassRenderProcess`, available from `RaZ/Render/MonoPassRenderProcess.hpp`, that can be inherited from to have a render process with a single pass that's easier to setup.
