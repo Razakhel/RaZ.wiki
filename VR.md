@@ -33,7 +33,7 @@ renderSystem.enableXr(xrSystem);
 
 ```lua
 local app = Application.new()
-local world = app:addWorld(3)
+local world = app:addWorld()
 
 local xrSystem = world:addXrSystem("Your application's name")
 
