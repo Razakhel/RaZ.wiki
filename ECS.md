@@ -1,4 +1,4 @@
-RaZ internally uses an [ECS (Entity Component System)](https://en.wikipedia.org/wiki/Entity_component_system). An ECS is basically an architecture that favors composition over inheritance, with an entity's behavior being dictated by the components it holds, and not its type. This is a design that is very often used due to its extreme flexibility, compared to inheritance-heavy architectures that can quickly become unmaintainable.
+RaZ internally uses an [ECS (Entity Component System)](https://en.wikipedia.org/wiki/Entity_component_system). An ECS is basically an architecture that favors composition over inheritance, with an entity's behavior being dictated by the components it holds, and not its type hierarchy. This is a design that is very often used due to its extreme flexibility, compared to inheritance-heavy architectures that can quickly become unmaintainable.
 
 ## Entities
 
