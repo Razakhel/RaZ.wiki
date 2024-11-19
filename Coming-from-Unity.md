@@ -38,7 +38,7 @@ At the time of writing, each system has a single `update()` method, called once 
 - `deltaTime`, representing the amount of time (in seconds) elapsed since the last frame (equivalent to Unity's [`Time.deltaTime`](https://docs.unity3d.com/ScriptReference/Time-deltaTime.html));
 - `globalTime`, representing the amount of time (in seconds) elapsed since the application started (equivalent to Unity's [`Time.time`](https://docs.unity3d.com/ScriptReference/Time-time.html));
 
-It also contains additional values that should be used for physics simulations, which require small discrete steps to keep it stable in the long run:
+It also contains additional values that should be used when requiring small discrete steps to keep the simulation stable in the long run, e.g. for physics (somewhat corresponding to Unity's [`FixedUpdate()`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html) function):
 - `substepCount`, representing the number of steps the system should process to have a stable simulation with the corresponding time below;
 - `substepTime`, representing the (fixed) time each substep should use (equivalent to Unity's [`Time.fixedDeltaTime`](https://docs.unity3d.com/ScriptReference/Time-fixedDeltaTime.html)).
 
