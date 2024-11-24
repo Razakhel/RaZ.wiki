@@ -4,7 +4,7 @@ For the audio module, OpenAL has been chosen. This seemed like the most standard
 
 Download the most recent version of the OpenAL Soft SDK's Windows binaries [here](https://www.openal-soft.org/#download). This alternative version of OpenAL is the most advanced, is cross-platform and includes many extensions.
 
-OpenAL is expected to be found any of the C:, D: or E: drives, either directly in a directory with a name starting with `OpenAL`, or preceded by another starting with `Lib`. This means that any of the following examples will work:
+OpenAL is expected to be found in any of the C:, D: or E: drives, either directly in a directory with a name starting with `OpenAL`, or preceded by another starting with `Lib`. This means that any of the following examples will work:
 
 ```
 C:/
