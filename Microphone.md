@@ -13,7 +13,7 @@ To capture audio, a Microphone object needs to be declared. It must take several
 Raz::Microphone mic(Raz::AudioFormat::MONO_U8, 16000, 1.f, {});
 ```
 
-ℹ️ It should be noted that a stereo mode can be used even with a mono-only capable microphone. You however probably should not do this, as it increases the amount of samples that are captured, for no actual gain since the left & right samples will be duplicated. Use a stereo format only if your application actually requires it.
+⚠️ It should be noted that a stereo mode can be used even with a mono-only capable microphone. You however probably should not do this, as it increases the amount of samples that are captured, for no actual gain since the left & right samples will be duplicated. Use a stereo format only if your application actually requires it.
 
 You can then start capturing audio:
 
