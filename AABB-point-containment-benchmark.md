@@ -61,7 +61,7 @@ std::cout << "Time: " << std::chrono::duration<float>(end - start).count() << '\
 std::cout << total << '\n'; // To prevent the compiler from optimizing the computations
 ```
 
-### Result
+### Results
 
 ||Global|Local|Local precomputed|
 |:-|:-|:-|:-|
