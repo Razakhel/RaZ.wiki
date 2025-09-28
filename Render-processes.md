@@ -40,8 +40,9 @@ Each process can have any function they see fit. For instance, the box blur has 
 
 Processes can also be enabled or disabled with their respective `enable()` & `disable()` functions (or equivalenty `setState(true)` and `setState(false)`).
 
-⚠️ Deactivating processes may not do well due to the inner rigidity of the render graph. Specifically, as the process' write buffers are never written to, they end up empty and are given as-is to subsequent passes, which can obviously lead to issues. No pass or process currently ever does a simple passthrough; should you change any process' state, you remain the sole responsible for your rendering to be done properly (e.g. by having a pass that's set to be active when the main one isn't).
+> [!WARNING]
+> Deactivating processes may not do well due to the inner rigidity of the render graph. Specifically, as the process' write buffers are never written to, they end up empty and are given as-is to subsequent passes, which can obviously lead to issues. No pass or process currently ever does a simple passthrough; should you change any process' state, you remain the sole responsible for your rendering to be done properly (e.g. by having a pass that's set to be active when the main one isn't).
 
 ---
 
-Several premade render processes are available (such as bloom, blur, SSR, ...), but anyone can do their own. It just need to inherits from the base class `Raz::RenderProcess`, available from `RaZ/Render/RenderProcess.hpp`, and reimplement the necessary functions properly. For simplicity, there also exists `Raz::MonoPassRenderProcess`, available from `RaZ/Render/MonoPassRenderProcess.hpp`, that can be inherited from to have a render process with a single pass that's easier to setup.
+Several premade render processes are available (such as bloom, blur, SSR, ...), but anyone can do their own. It just needs to inherit from the base class `Raz::RenderProcess`, available from `RaZ/Render/RenderProcess.hpp`, and reimplement the necessary functions properly. For simplicity, there also exists `Raz::MonoPassRenderProcess`, available from `RaZ/Render/MonoPassRenderProcess.hpp`, that can be inherited from to have a render process with a single pass that's easier to setup.
