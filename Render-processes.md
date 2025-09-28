@@ -13,7 +13,7 @@ Raz::RenderGraph& renderGraph   = renderSystem.getRenderGraph();
 Raz::BoxBlurRenderProcess& boxBlur = renderGraph.addRenderProcess<Raz::BoxBlurRenderProcess>();
 ```
 
-Next, buffers must be added to read and potentially write to:
+Next, buffers must be added to read from and potentially write to:
 
 ```cpp
 auto inputBuffer = Raz::Texture2D::create(...);
