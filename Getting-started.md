@@ -4,7 +4,7 @@ If you are here, it means you're interested in experimenting with RaZ. For that,
 
 To use RaZ, you will need its necessary libraries & headers. To that end, you can either:
 - Clone the repo & [build the engine](https://github.com/Razakhel/RaZ/wiki/How-to-build-RaZ);
-- Download a [compiled artifact](https://github.com/Razakhel/RaZ/actions?query=branch%3Amaster+is%3Asuccess) (click on any build and scroll to the bottom of the page) corresponding to your platform.
+- Download a [compiled artifact](https://github.com/Razakhel/RaZ/actions?query=branch%3Amaster+is%3Asuccess) (click on any build and scroll to the bottom of the page) corresponding to your platform. If you don't have a GitHub account and can't get the artifacts, the latest ones can be downloaded [from here](https://nightly.link/Razakhel/RaZ/workflows/RaZ/master?preview).
 
 ## Using RaZ
 
