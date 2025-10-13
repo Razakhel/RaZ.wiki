@@ -78,11 +78,4 @@ Installing RaZ on Linux can be made by executing the command `cmake --install <y
 
 By default, the install location is `/usr/local`, which is a standard place for user builds. This needs superuser rights (`sudo cmake --install <your build folder>`). If you don't have those, feel free to change the install location by adding a prefix argument: `cmake --install <your build folder> --prefix <install location>`.
 
-If for some reason you want to manually install RaZ without using the command above, you can execute the following ones from the RaZ root directory:
-
-```bash
-sudo cp -r include/RaZ /usr/local/include
-sudo cp build/libRaZ.a /usr/local/lib
-```
-
-After doing this, you can include RaZ and link it with `-lRaZ` to use it in your project!
+After doing this, you can include RaZ and link it with `-lRaZ`, possibly after setting a library directory (`-Lsome/path`) if you installed it somewhere specific, to use it in your project!
