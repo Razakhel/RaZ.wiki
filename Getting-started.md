@@ -49,7 +49,13 @@ target_link_libraries(
         $<$<PLATFORM_ID:Darwin>:"-framework CoreVideo">
 )
 
-target_sources(${PROJECT_NAME} PRIVATE main.cpp) # This is your application's main file, add others if necessary
+target_sources(
+    ${PROJECT_NAME}
+
+    PRIVATE
+        main.cpp # This is your application's main file
+        # Add other files if necessary
+)
 ```
 
 ### Making your first application
@@ -68,7 +74,7 @@ Raz::Application app;
 Raz::World& world = app.addWorld(3); // '3' is the number of entities to reserve in advance
 ```
 
-Now that both exist, your application will use _systems_. You can always define your own, but some obviously already exist:
+Now that both exist, your application will use _systems_. You can always define your own, but some already exist:
 ```cpp
 // The render system will handle all graphics logic; the given parameters will be used to create the window
 auto& render = world.addSystem<Raz::RenderSystem>(1280, 720, "Example");
