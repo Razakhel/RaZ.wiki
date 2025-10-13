@@ -96,7 +96,8 @@ camera.addComponent<Raz::Transform>(Raz::Vec3f(0.f, 0.f, -5.f));
 
 Great, we have a camera... But there's not much to see, is it? Let's add another entity which this time will have a `MeshRenderer` component:
 ```cpp
-// An entity can be directly created with a component; that one will also need a Transform, so let's add it in-place
+// An entity can be directly created with a component
+// That one will also need a Transform, so let's add it in-place
 Raz::Entity& mesh = world.addEntityWithComponent<Raz::Transform>();
 
 // Importing a mesh file & recovering its MeshRenderer part
