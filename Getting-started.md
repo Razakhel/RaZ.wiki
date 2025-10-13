@@ -1,18 +1,62 @@
-If you are here, that means you're interested in experimenting with RaZ. For that, I thank you!
+If you are here, it means you're interested in experimenting with RaZ. For that, I thank you!
 
 ## Getting RaZ
 
 To use RaZ, you will need its necessary libraries & headers. To that end, you can either:
 - Clone the repo & [build the engine](https://github.com/Razakhel/RaZ/wiki/How-to-build-RaZ);
-- Download a [compiled artifact](https://github.com/Razakhel/RaZ/actions?query=branch%3Amaster) (click on any succeeding build and scroll to the bottom of the page) corresponding to your platform.
+- Download a [compiled artifact](https://github.com/Razakhel/RaZ/actions?query=branch%3Amaster+is%3Asuccess) (click on any build and scroll to the bottom of the page) corresponding to your platform.
 
 ## Using RaZ
 
-RaZ is architectured as an ECS. If you already tried using Unity (among many other game engines), you won't be lost. If you did use Unity before, you can read [that page](https://github.com/Razakhel/RaZ/wiki/Coming-from-Unity) to get you up to speed.
+### Setup
+
+To make your application, you can use whatever method works for you. In case you don't have one, I'll demonstrate using CMake:
+
+```cmake
+cmake_minimum_required(VERSION 3.14)
+
+project(YourApplication)
+
+add_executable(${PROJECT_NAME})
+
+target_include_directories(${PROJECT_NAME} PUBLIC path/to/RaZ/include)
+
+target_link_directories(${PROJECT_NAME} PUBLIC path/to/RaZ/lib) # Where RaZ.lib/libRaZ.a is located
+target_link_libraries(
+    ${PROJECT_NAME}
+
+    PUBLIC
+        RaZ
+
+        # If you use rendering features (RenderSystem, Window, ...) add the following
+        # You can freely remove dependencies for platforms you don't need
+
+        $<$<PLATFORM_ID:Windows>:opengl32>
+
+        $<$<PLATFORM_ID:Linux>:dl>
+        $<$<PLATFORM_ID:Linux>:pthread>
+        $<$<PLATFORM_ID:Linux>:GL>
+        $<$<PLATFORM_ID:Linux>:X11>
+        $<$<PLATFORM_ID:Linux>:Xrandr>
+        $<$<PLATFORM_ID:Linux>:Xcursor>
+        $<$<PLATFORM_ID:Linux>:Xinerama>
+        $<$<PLATFORM_ID:Linux>:Xxf86vm>
+
+        $<$<PLATFORM_ID:Darwin>:OpenGL::GL> # Requires to call `find_package(OpenGL REQUIRED)` beforehand
+        $<$<PLATFORM_ID:Darwin>:"-framework OpenGL">
+        $<$<PLATFORM_ID:Darwin>:"-framework Cocoa">
+        $<$<PLATFORM_ID:Darwin>:"-framework IOKit">
+        $<$<PLATFORM_ID:Darwin>:"-framework CoreVideo">
+)
+
+target_sources(${PROJECT_NAME} PRIVATE main.cpp) # This is your application's main file, add others if necessary
+```
+
+### Making your first application
+
+RaZ is architectured as an ECS. If you've already tried using Unity (among many other game engines), you won't be lost. If you did use Unity before, you can read [that page](https://github.com/Razakhel/RaZ/wiki/Coming-from-Unity) to get you up to speed.
 
 As a general rule, always check [the demos](https://github.com/Razakhel/RaZ/tree/master/examples). The [fullDemo](https://github.com/Razakhel/RaZ/blob/master/examples/fullDemo.cpp) in particular, which is always maintained to include the most of the features.
-
-**Important:** To compile the following code, you must link against RaZ (`-lRaZ` in every case) and optionally several dependencies. To use the rendering part (RenderSystem, Window, etc...), you must link your program with specific arguments. Under Linux, you must add `-lGL -lX11 -lXrandr -lXcursor -lXinerama -lXxf86vm -lpthread -ldl`. Under Windows, only adding `-lopengl32` is required.
 
 ---
 
