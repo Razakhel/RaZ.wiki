@@ -116,10 +116,11 @@ Build & run your program. You should now see the incredible result:
 
 ... Well alright, it's a bit dark. To be able to see something, let's add another entity before the app is run:
 ```cpp
-// Once again, our light will need a Transform component. Since we will use a directional light, no need to give it a position
+// Once again, our light will need a Transform component
+// Since we will use a directional light, no need to give it a position
 Raz::Entity& light = world.addEntityWithComponent<Raz::Transform>();
 light.addComponent<Raz::Light>(Raz::LightType::DIRECTIONAL, // Making a directional light
-                               Raz::Vec3f(0.f, 0.f, 1.f),   // Which will illuminate in a direction (forward in our case)
+                               Raz::Axis::Forward,          // Which will illuminate in a direction
                                1.f,                         // With a given energy (intensity)
                                Raz::ColorPreset::White);    // And a specific color (here white)
 ```
