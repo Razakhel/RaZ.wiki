@@ -1,20 +1,18 @@
-RaZ is built with the help of CMake. To generate the project, you must [download and install CMake](https://cmake.org/download/) (scroll down to get the latest stable release). If you are on Linux, you had better install it from your package manager.
+RaZ is built with the help of CMake. To generate the project, you must [download and install CMake](https://cmake.org/download/) (scroll down to get the latest stable release). If you are on Linux, you should install it from your package manager (`apt install cmake`, `dnf install cmake`, `pacman -S cmake`, ...).
 
-RaZ can theoretically be compiled with any C++17 compiler. There may be some inconsistencies between compilers, or even between compiler versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
+RaZ can theoretically be compiled with any C++20 compiler. There may be some inconsistencies between compilers, or even between compiler versions, like missing includes; if so, please [open an issue](https://github.com/Razakhel/RaZ/issues/new) or [submit a pull request](https://github.com/Razakhel/RaZ/compare).
 
 At the time of writing, it is tested with (and is assumed to be compatible with any later version of) the following:
 - Windows:
-  - MinGW-w64 9.3.0 (prior versions from [SourceForge](https://sourceforge.net/projects/mingw-w64/files/) are not compatible; those from [WinLibs](http://winlibs.com/) below 9.3.0 are untested)
-  - MSVC 14.25
-  - Clang-cl 9.0.0
-  - Cygwin with Clang 8.0.1
+  - MSVC 19.44
+  - Clang 21.1.1
 - Linux:
-  - GCC 8.4.0
-  - Clang 7.0.1
+  - GCC 13.3.0
+  - Clang 18.1.3
 - macOS:
-  - Clang 11.0.3
+  - AppleClang 17.0.0
 - Emscripten:
-  - EmSDK/emcc 1.39.13
+  - EmSDK/emcc 4.0.0 (Clang 20.0.0)
 
 ## Common options
 
@@ -27,6 +25,7 @@ RaZ can be built with several options, depending on the features you need. Any o
 - `RAZ_USE_WINDOW`: enable windowing capabilities; **ON** by default. Required to use rendering features; unavailable with Emscripten as it is mandatory.
 - `RAZ_USE_IMGUI`: enable overlay support; **ON** by default. Requires `RAZ_USE_WINDOW` to be enabled.
 - `RAZ_USE_LUA`: enable Lua scripting; **ON** by default.
+- `RAZ_USE_NETWORKING`: enable networking capabilities; **ON** by default. Unavailable with Emscripten for now.
 - `RAZ_USE_FBX`: enable FBX file format support; automatically enabled if the [FBX SDK](https://github.com/Razakhel/RaZ/wiki/FBX-file-format) is found. Only available under Windows with MSVC or under Linux with GCC.
 - `RAZ_USE_PROFILING`: enable profiling with [Tracy](https://github.com/wolfpld/tracy); **OFF** by default.
 - `RAZ_BUILD_EXAMPLES`: declare targets to build & run the [examples](https://github.com/Razakhel/RaZ/tree/master/examples); **ON** by default.
@@ -39,7 +38,7 @@ RaZ can be built with several options, depending on the features you need. Any o
 
 ## Building on Windows
 
-Building RaZ requires a C++17-capable compiler (MSVC 19.10 (Visual Studio 2017 15.0), Clang 4/5+, ...). Note that some features used may be supported only by more recent compilers; if RaZ cannot be built due to such a case, please attempt to update your compiler.
+Building RaZ requires a C++20-capable compiler. Note that some features used may be supported only by more recent compilers; if RaZ cannot be built due to such a case, please attempt to update your compiler.
 
 ***Writing in progress.***
 
@@ -69,15 +68,15 @@ By default, the install location is `C:\RaZ`. Feel free to move the installed fi
 
 ## Building on Linux
 
-Building RaZ requires a C++17-capable compiler (GCC 7+ or Clang 4/5+). Note that some features used may be supported only by more recent compilers; if RaZ cannot be built due to such a case, please attempt to update your compiler.
+Building RaZ requires a C++20-capable compiler. Note that some features used may be supported only by more recent compilers; if RaZ cannot be built due to such a case, please attempt to update your compiler.
 
 ***Writing in progress.***
 
 ### Installation
 
-Installing RaZ on Linux can be made from the RaZ build directory by executing either the command `cmake --build . --target install`.
+Installing RaZ on Linux can be made by executing the command `cmake --install <your build folder>`.
 
-By default, the install location is `/usr/local`, which is a standard place for user builds. This needs superuser rights (`sudo cmake --build . --target install`). If you don't have those, feel free to change the install location by modifying the CMAKE_INSTALL_PREFIX variable.
+By default, the install location is `/usr/local`, which is a standard place for user builds. This needs superuser rights (`sudo cmake --install <your build folder>`). If you don't have those, feel free to change the install location by adding a prefix argument: `cmake --install <your build folder> --prefix <install location>`.
 
 If for some reason you want to manually install RaZ without using the command above, you can execute the following ones from the RaZ root directory:
 
