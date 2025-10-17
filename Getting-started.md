@@ -20,6 +20,7 @@ project(YourApplication)
 add_executable(${PROJECT_NAME})
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_20) # Using C++20
+set_target_properties(${PROJECT_NAME} PROPERTIES CXX_EXTENSIONS OFF) # Disabling compiler extensions
 
 target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC path/to/RaZ/include)
 
