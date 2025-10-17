@@ -19,6 +19,8 @@ project(YourApplication)
 
 add_executable(${PROJECT_NAME})
 
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_20) # Using C++20
+
 target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC path/to/RaZ/include)
 
 target_link_directories(${PROJECT_NAME} PUBLIC path/to/RaZ/lib) # Where RaZ.lib/libRaZ.a is located
