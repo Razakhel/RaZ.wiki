@@ -19,7 +19,7 @@ project(YourApplication)
 
 add_executable(${PROJECT_NAME})
 
-target_include_directories(${PROJECT_NAME} PUBLIC path/to/RaZ/include)
+target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC path/to/RaZ/include)
 
 target_link_directories(${PROJECT_NAME} PUBLIC path/to/RaZ/lib) # Where RaZ.lib/libRaZ.a is located
 target_link_libraries(
