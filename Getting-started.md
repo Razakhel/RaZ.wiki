@@ -51,6 +51,15 @@ target_link_libraries(
         $<$<PLATFORM_ID:Darwin>:"-framework CoreVideo">
 )
 
+if (WIN32)
+    target_compile_definitions(
+        ${PROJECT_NAME}
+
+        PRIVATE
+            NOMINMAX # Defining this just in case
+    )
+endif ()
+
 target_sources(
     ${PROJECT_NAME}
 
