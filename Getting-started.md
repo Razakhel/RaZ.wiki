@@ -10,7 +10,7 @@ To use RaZ, you will need its necessary libraries & headers. To that end, you ca
 
 ### Setup
 
-To make your application, you can use whatever method works for you. In case you don't have one, I'll demonstrate using CMake:
+To make your application, you can use whatever method works for you. In case you don't have one, I'll demonstrate using [CMake](https://cmake.org/):
 
 ```cmake
 cmake_minimum_required(VERSION 3.14)
