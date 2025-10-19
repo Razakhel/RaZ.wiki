@@ -31,8 +31,9 @@ target_link_libraries(
     PUBLIC
         RaZ
 
-        # If you use rendering features (RenderSystem, Window, ...) add the following
-        # You can freely remove dependencies for platforms you don't need
+        # Other dependencies; you can freely remove those for platforms you don't need
+
+        # If you use rendering features (RenderSystem, Window, ...), add the following
 
         $<$<PLATFORM_ID:Windows>:opengl32>
 
@@ -50,6 +51,12 @@ target_link_libraries(
         $<$<PLATFORM_ID:Darwin>:"-framework Cocoa">
         $<$<PLATFORM_ID:Darwin>:"-framework IOKit">
         $<$<PLATFORM_ID:Darwin>:"-framework CoreVideo">
+
+        # If you use audio features, add the following
+
+        $<$<PLATFORM_ID:Linux>:openal>
+
+        $<$<PLATFORM_ID:Darwin>:"-framework OpenAL">
 )
 
 if (WIN32)
