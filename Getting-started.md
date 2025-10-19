@@ -53,6 +53,7 @@ target_link_libraries(
         $<$<PLATFORM_ID:Darwin>:"-framework CoreVideo">
 
         # If you use audio features, add the following
+        # OpenAL needs to be installed; see https://github.com/Razakhel/RaZ/wiki/OpenAL
 
         $<$<PLATFORM_ID:Linux>:openal>
 
