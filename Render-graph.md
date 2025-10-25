@@ -28,7 +28,8 @@ const auto normalBuffer = Raz::Texture2D::create(window.getWidth(),
 
 Next, we need to get the geometry pass from the render graph, and tell it we will write to the three textures.
 
-⚠️ **Important note:** write color textures must be given the index the shaders write them to. For example, in the default shaders, the fragment color is bound to the index 0 while the normal is at index 1, which are the indices you need to give them.
+> [!NOTE]  
+> Write color textures must be given the index the shaders write them to. For example, in the default shaders, the fragment color is bound to the index 0 while the normal is at index 1, which are the indices you need to give them.
 
 ```cpp
 Raz::RenderPass& geometryPass = renderGraph.getGeometryPass();
