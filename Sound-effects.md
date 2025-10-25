@@ -45,12 +45,11 @@ sound.linkSlot(effectSlot);
 sound.unlinkSlot();
 ```
 
-⚠️ Note that loading the effect in a slot internally copies its parameters; should you change those, you must load them again in both the effect & the slot:
-
-```cpp
-reverbParams.decayTime = 3.f;
-reverb.load(reverbParams); // Reloading parameters
-effectSlot.loadEffect(reverb); // Reapplying the effect to the slot
-```
-
-If the slot is still linked to the sound, the changes will be applied automatically.
+> [!IMPORTANT]
+> Note that loading the effect in a slot internally copies its parameters; should you change those, you must load them again in both the effect & the slot:
+> ```cpp
+> reverbParams.decayTime = 3.f;
+> reverb.load(reverbParams); // Reloading parameters
+> effectSlot.loadEffect(reverb); // Reapplying the effect to the slot
+> ```
+> If the slot is still linked to the sound, the changes will be applied automatically.
