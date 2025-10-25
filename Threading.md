@@ -2,7 +2,8 @@
 
 A thread pool object can be used to execute actions on different threads. The concept of a thread pool is a collection of threads running endlessly, to which you can give actions to execute.
 
-:warning: Do keep in mind that an action pushed to a thread pool is **_not_** blocking, meaning that concurrency issues can arise if care is not taken.
+> [!WARNING]
+> Do keep in mind that an action pushed to a thread pool is **_not_** blocking, meaning that concurrency issues can arise if care is not taken.
 
 ```cpp
 #include <RaZ/Utils/ThreadPool.hpp>
