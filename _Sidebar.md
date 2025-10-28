@@ -36,6 +36,10 @@
     * [[Matrices|Matrices]]
     * [[Quaternions|Quaternions]]
     * [[Transformations|Transformations]]
+  * [[Networking|Networking]]
+    * [[TCP|TCP]]
+    * [[UDP|UDP]]
+    * [[HTTP|HTTP]]
   * Physics
     * [[Rigid body|Rigid-body]]
     * [[Collider|Collider]]
@@ -57,7 +61,6 @@
       * [[Vignette|Vignette]]
   * [[Scripting|Scripting]]
     * [[Lua|Lua]]
-    * [[Python|Python]]
   * [[XR|XR]]
     * [[Virtual reality (VR)|VR]]
   * Misc
