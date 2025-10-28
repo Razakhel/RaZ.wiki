@@ -18,13 +18,16 @@ Any entity can also have a script component, which needs a specific format to be
 function setup()
     -- Code here will be executed once whenever the script is (re)loaded; this function is entirely optional
     -- You can use the special 'this' variable, which represents the entity containing the script
-    -- For example: this:getTransform().position = Vec3f.new(0, 0, 0)
+    -- For example:
+    this:getTransform().position = Vec3f.new(0, 0, 0)
 end
 
 function update(timeInfo)
     -- Code here will be executed every frame; this function is required to exist
-    -- The 'timeInfo' parameter contains the same fields that are given to each system & world (deltaTime, globalTime, ...)
-    -- For example: this:getTransform():translate(0, math.sin(timeInfo.globalTime) * timeInfo.deltaTime, 0)
+    -- The 'timeInfo' parameter contains the same fields that are given to each
+    --  system & world (deltaTime, globalTime, ...)
+    -- For example:
+    this:getTransform():translate(0, math.sin(timeInfo.globalTime) * timeInfo.deltaTime, 0)
 end
 ```
 
@@ -62,7 +65,7 @@ Functionalities that differ from their C++ counterpart are listed below.
 
 ### Audio
 
-- The Microphone's `recoverData()` overload taking a vector is not available, as although it would be possible to make it usable, it would not result in any gain concerning memory allocations. Use the overload returning the vector instead.
+- The Microphone's `recoverData()` overload taking a vector is not available, as although it would be possible to make it usable, it would not result in any gain regarding memory allocations. Use the overload returning the vector instead.
 
 ### Data
 
