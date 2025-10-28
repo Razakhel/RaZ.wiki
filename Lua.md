@@ -13,7 +13,7 @@ The engine can be used entirely with Lua; see the [script demo](https://github.c
 Any entity can also have a script component, which needs a specific format to be valid:
 
 ```lua
--- Constants and/or global variables can be defined here
+-- Global constants and/or variables can be defined here
 
 function setup()
     -- Code here will be executed once whenever the script is (re)loaded; this function is entirely optional
