@@ -84,14 +84,14 @@ protected:
     // Optionally, entity link/unlink can be overridden as well, if something must be made at that moment
 
     void linkEntity(const Raz::EntityPtr& entity) override {
-        std::cout << "Entity linked" << std::endl;
+        std::cout << "Entity linked\n";
 
         // ALWAYS remember to call the actual System one, otherwise your entity won't be linked!
         System::linkEntity(entity);
     }
 
     void unlinkEntity(const Raz::EntityPtr& entity) override {
-        std::cout << "Entity unlinked" << std::endl;
+        std::cout << "Entity unlinked\n";
 
         // Again, always call the System one
         System::unlinkEntity(entity);
