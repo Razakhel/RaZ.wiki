@@ -43,7 +43,11 @@ std::array<int, 5> values = { 1, 2, 3, 4, 5 };
 Raz::Threading::parallelize(0, values.size(), [&values] (const Raz::Threading::IndexRange& range) {
     for (std::size_t i = range.beginIndex; i < range.endIndex; ++i)
         ++values[i];
-}, 4);
+}, Raz::Threading::getDefaultThreadPool(), 4); // Starting 4 tasks in the default thread pool
+
+// Declaring a specific thread pool with 2 threads, which will be named "Incrementer 1"
+// and "Incrementer 2"
+Raz::ThreadPool threadPool(2, "Incrementer");
 
 // You can also give two iterators to iterate over. In the example below, 'values' could have
 //   been strictly replaced by 'values.begin(), values.end()'
@@ -51,7 +55,7 @@ Raz::Threading::parallelize(0, values.size(), [&values] (const Raz::Threading::I
 Raz::Threading::parallelize(values, [] (const Raz::Threading::IterRange<std::array<int, 5>::iterator>& range) {
     for (int& val : range)
         ++val;
-}, 4);
+}, threadPool, 4); // Using our custom thread pool to start tasks into
 ```
 
 These functions block the main thread before exiting, waiting for all threads to finish their tasks, so that you don't have to.
